@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — WAKE UP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>개인정보처리방침</h1>
+<p class="lede">WAKE UP (com.heysep.studywatch) · 최종 수정 2026년 11월 27일</p>
+<p class="lang">한국어 · <a href="#en">English</a></p>
+
+<p><strong>카메라 영상과 얼굴·눈 값은 이 폰 밖으로 나가지 않습니다.</strong> 영상은 저장하지 않고, 폰에 남는 카메라 관련 값은 눈 재기 기준값 두 개뿐입니다.
+서버로 가는 것은 계정 정보와 공부 기록(시각·숫자·과목 이름 같은 글자)입니다.
+광고가 없고, 앱과 서버에는 사용 통계·분석 도구나 크래시 리포터가 없습니다(Google 로그인을 고를 때 Google 이 하는 처리는 아래 「다른 회사에 맡기거나 보내는 것」).</p>
+<p>WAKE UP 은 폰을 세워 두면 앞 카메라가 눈을 보고 실제로 공부한 시간(순공)을 재 주고, 졸면 캐릭터가 놀리는 공부 타이머입니다.
+친구 방에서는 서로의 공부 시간과 「졸다 걸린」 횟수를 봅니다.</p>
+
+<h2>카메라로 하는 일 — 폰 안에서만</h2>
+<ul>
+<li>앞 카메라 영상은 폰 안에 든 얼굴 읽기 모델(Google MediaPipe Face Landmarker)로 폰에서 분석합니다. 카메라 프레임, 얼굴 위치·좌표, 눈 감김 정도, 고개 각도는 폰 메모리에서 쓰고 바로 버립니다. 파일로 쓰지 않고 네트워크로 보내지 않습니다. 서버에는 이런 값을 받는 경로가 없습니다. 서버는 앱 설정을 저장하기 전에 카메라·얼굴·눈·사진을 뜻하는 이름의 항목, 128바이트가 넘는 글자, 32개가 넘는 목록을 버립니다.</li>
+<li>카메라에서 나와 폰에 남는 값은 <strong>눈 재기 숫자 두 개</strong>(눈을 떴을 때와 감았을 때의 기준값)와 잰 시각뿐입니다. 폰 안의 데이터베이스에만 있고 서버로 보내지 않습니다.</li>
+<li>카메라 분석의 <strong>결과</strong>는 공부 기록이 되어 서버로 갑니다. 영상이나 사진이 아니라 시각과 숫자입니다.
+  <ul>
+  <li>졸아서 경고가 뜬 시각과 횟수(「걸림」), 「안 졸았어」로 취소했는지</li>
+  <li>얼굴이 안 보여 시간이 멈춘 시각과 길이(「자리 비움」)</li>
+  <li>카메라로 지켜본 시간과 카메라 없이 잰 시간(「감시 켜짐 / 감시 없이」)</li>
+  <li>지금 상태(공부 중 · 쉬는 중 · 자리 비움 · 없음)</li>
+  </ul>
+  이 가운데 일부는 같은 방 친구에게 보입니다(아래 「방 친구에게 보이는 것」).</li>
+</ul>
+
+<h2>계정과 로그인</h2>
+<ul>
+<li>Apple 또는 Google 로그인으로 씁니다. 서버에 닿지 않을 때만 로그인 없이 「손님」으로 혼자 공부할 수 있고, 손님 기록은 폰에만 있습니다.</li>
+<li><strong>Apple 로그인</strong>: 이름과 이메일을 요청하지 않습니다.</li>
+<li><strong>Google 로그인</strong>: 이름·이메일을 따로 요청하지 않지만, Google 이 주는 신원 증표에는 이메일 주소와 이름이 들어 있을 수 있습니다. 서버는 증표의 서명을 확인하고 발급처·대상·만료 시각과 <strong>사용자 식별값만</strong> 읽어 씁니다. 이메일·이름은 저장하지 않습니다.</li>
+<li>서버에는 로그인 방법(Apple / Google)과 그 회사가 주는 사용자 식별값을 저장해 다음 로그인 때 같은 계정을 찾습니다. 한 계정에 Apple 과 Google 을 둘 다 연결할 수 있습니다.</li>
+<li><strong>태어난 해</strong>(연도만)를 처음 계정을 만들 때 한 번 서버에 보냅니다. 나중에 바꿀 수 없고, 나이 제한(만 14세 미만 사용 불가)과 매운맛 잠금에만 씁니다.</li>
+</ul>
+
+<h2>서버에 저장하는 것</h2>
+<table>
+<tr><th>항목</th><th>내용</th><th>왜</th></tr>
+<tr><td>계정</td><td>서버가 만든 사용자 번호, 닉네임(1~12자), 태어난 해, 앱 언어, 가입 시각</td><td>계정 유지, 방에서 이름 보이기, 나이 제한, 알림 문장 언어</td></tr>
+<tr><td>로그인 연결</td><td>로그인 방법(Apple / Google), 그 회사의 사용자 식별값, 연결한 시각</td><td>로그인</td></tr>
+<tr><td>기기</td><td>앱이 설치할 때 만든 설치 번호, 기기 종류(iOS / Android), 푸시 주소(아래 「푸시 알림」), 고친 시각</td><td>로그인 세션을 기기에 묶기, 친구 알림 보내기</td></tr>
+<tr><td>로그인 세션</td><td>세션 번호, 설치 번호, 만든·끝낸 시각, 로그인 유지용 열쇠의 해시값(원문은 저장하지 않음)과 만료 시각</td><td>로그인 유지, 도난된 열쇠 막기</td></tr>
+<tr><td>앱 설정</td><td>혼내는 맛(순한맛·보통맛·매운맛), 타이머·쉬는 시간 길이, 하루 목표, 소리·알림 설정, 언어, 마지막으로 고른 과목·방식, 내 캐릭터 이름·색.<br>눈 재기 값과 내 캐릭터 그림은 넣지 않습니다.</td><td>폰을 바꿔도 설정 유지</td></tr>
+<tr><td>과목</td><td>과목 이름, 시험 날짜, 지움 표시</td><td>기록을 과목별로 보기</td></tr>
+<tr><td>공부 기록</td><td>공부 1회의 시작·끝 시각, 끝난 이유, 방식(집중 구간 / 그냥 재기), 소리 환경(혼자·이어폰·조용히), 시간대(UTC 와의 차이, 분), 기록한 설치 번호, 순공 구간마다 시작·끝과 카메라로 봤는지</td><td>기록·성적표, 폰 여러 대 사이 동기화, 방의 오늘 시간과 순위</td></tr>
+<tr><td>사건</td><td>걸림 · 도망(공부 중 앱을 나감) · 자리 비움 · 미션의 종류, 시각, 길이, 걸림 취소 여부</td><td>같은 이유</td></tr>
+<tr><td>지금 상태</td><td>공부 중 · 쉬는 중 · 자리 비움 · 없음, 카메라로 보는 중인지, 진행 중인 공부의 오늘 몫(순공 초, 카메라 켜짐·꺼짐 초, 걸림·도망 수), 시간대, 기한</td><td>방에 지금 상태와 오늘 시간 보이기, 「한 번에 한 폰」</td></tr>
+<tr><td>친구 방</td><td>방 이름(1~20자), 초대 코드, 만든 사람, 만든 시각 / 멤버마다 든 시각, 「내 걸린 횟수 숨기기」·방 알림 설정</td><td>친구 방</td></tr>
+<tr><td>차단</td><td>누가 누구를 차단했는지, 시각</td><td>서로 안 보이게</td></tr>
+<tr><td>신고</td><td>신고한 사람, 신고 대상, 방, 사유(닉네임 · 방 이름 · 괴롭힘 · 기타), 한 줄 메모(200자 이하), 시각</td><td>부적절한 이름·괴롭힘 처리</td></tr>
+<tr><td>알림 처리 기록</td><td>이미 처리한 걸림 사건 번호와 시각, 같은 친구 알림을 10분에 한 번으로 묶는 기록</td><td>같은 알림 두 번 보내지 않기</td></tr>
+<tr><td>동기화 관리</td><td>기록이 바뀔 때마다 오르는 번호, 마지막 「기록 전부 지우기」 시각, 다른 폰에서 공부를 시작해 끝난 공부 표시(공부 번호·설치 번호·끝난 시각)</td><td>폰 여러 대 사이 기록 맞추기</td></tr>
+</table>
+
+<h2>서버가 저장하지 않는 것</h2>
+<ul>
+<li>카메라 영상·사진, 얼굴 좌표, 눈 감김 값, 눈 재기 값, 고개 각도, 내 캐릭터 그림</li>
+<li>이메일, 이름, 전화번호, 연락처, 위치(GPS)</li>
+<li>광고 식별자(IDFA 등)</li>
+<li>IP 주소: 로그인·방 코드 입력 같은 요청의 횟수 제한을 위해 서버 메모리에서만 잠깐 세고, 데이터베이스에 쓰지 않습니다. 서버가 다시 켜지면 사라집니다. 서버 앞단의 중계 서버는 접속 기록(IP 포함)을 남기지 않도록 설정되어 있습니다.</li>
+</ul>
+
+<h2>방 친구에게 보이는 것</h2>
+<p>친구 방은 초대 코드나 초대 링크로만 들어오는 비공개 방입니다(한 방 20명까지). 같은 방 멤버에게는 이것만 보입니다.</p>
+<ul>
+<li>닉네임, 방을 만든 사람인지</li>
+<li>지금 상태(공부 중 · 쉬는 중 · 자리 비움 · 없음) — 15초마다 새로 고칩니다</li>
+<li>오늘 순공, 오늘 걸림 수, 오늘 도망 수, 오늘 기록에 카메라 없이 잰 시간이 있는지</li>
+<li>주간 순위: 그 주의 걸림 수와 카메라로 지켜본 순공</li>
+<li>친구가 졸다 걸렸을 때의 알림: 닉네임과 「오늘 몇 번째」</li>
+</ul>
+<p>방마다 「내 걸린 횟수 숨기기」를 켜면 그 방에서 내 걸림·도망 수가 「비공개」로 보이고, 순위에 오르지 않고, 내가 걸려도 그 방 친구에게 알림이 가지 않습니다. 순공과 지금 상태는 그대로 보입니다.</p>
+<p>초대 코드나 링크를 받은 사람은 방에 들기 전에 방 이름, 멤버 수, 먼저 들어온 순서로 닉네임 4개까지 볼 수 있습니다.</p>
+<p><strong>친구에게 보이지 않는 것</strong>: 영상·사진, 내 캐릭터 그림, 과목 이름, 공부의 자세한 시각, 태어난 해, 고른 맛. 차단한 사이에서는 서로의 목록·멤버 수·순위·알림에 보이지 않습니다.</p>
+
+<h2>푸시 알림</h2>
+<ul>
+<li>알림 권한을 허용한 폰만 푸시 주소를 등록합니다. iPhone 은 Apple 푸시 서비스(APNs)의 기기 토큰을, Android 는 Google Firebase Cloud Messaging(FCM)의 등록 토큰을 서버에 보냅니다. iPhone 에는 Firebase 가 들어 있지 않습니다.</li>
+<li>친구가 졸다 걸리면 서버가 Apple 또는 Google 의 푸시 서버로 알림을 보냅니다. 알림에는 걸린 친구의 닉네임과 사용자 번호, 「오늘 몇 번째」, 완성된 알림 문장, 방 번호, 사건 번호가 들어 있습니다. 영상·사진·얼굴 값·공부 내용은 없습니다. 5분 안에 전하지 못한 알림은 버려집니다.</li>
+<li>로그아웃(서버에 닿을 때)과 계정 삭제 때 서버에서 그 폰의 푸시 주소를 지웁니다. 인터넷이 끊긴 채 로그아웃하면 서버가 알 수 없어서, 최대 60일 동안 그 폰에 앞 계정 친구의 걸림 알림(닉네임·몇 번째)이 갈 수 있습니다. 그 폰에서 다른 계정으로 로그인하면 멈춥니다.</li>
+<li>Android 의 Firebase 는 메시지 전달만 씁니다. Firebase 분석 수집은 꺼 두었습니다.</li>
+</ul>
+
+<h2>신고와 차단</h2>
+<ul>
+<li><strong>신고</strong>: 방에서 멤버를 눌러 「신고하기」를 고르면 사유와 한 줄 메모가 서버에 저장되고 운영자에게 메일로 갑니다. 메일에는 신고한 사람과 대상의 사용자 번호·닉네임, 방 번호·방 이름, 사유, 메모가 들어 있습니다. 서버의 메일 설정이 없을 때는 같은 내용이 서버 기록(로그)에 남습니다.</li>
+<li><strong>차단</strong>: 누가 누구를 차단했는지 저장합니다. 설정 → 친구 → 차단한 사람에서 풀 수 있습니다.</li>
+</ul>
+
+<h2>보관 기간과 파기</h2>
+<table>
+<tr><th>항목</th><th>언제 지우나</th></tr>
+<tr><td>계정, 로그인 연결, 기기, 설정, 과목, 공부 기록, 사건, 방 멤버십, 차단</td><td>계정을 삭제할 때(아래). 차단은 풀 때, 멤버십은 방을 나가거나 방이 지워질 때도</td></tr>
+<tr><td>내가 지운 기록(과목 지우기, 「기록 전부 지우기」)</td><td>서버에서 바로 없어지지 않고 <strong>지움 표시를 단 채</strong>(과목 이름·시각 포함) 남습니다. 다른 폰에서도 지워지게 하기 위해서입니다. 완전히 지워지는 것은 계정을 삭제할 때입니다. 순공 구간과 진행 중 상태는 「기록 전부 지우기」 때 바로 지웁니다</td></tr>
+<tr><td>지금 상태</td><td>계정마다 한 줄이고 다음 공부가 덮어씁니다. 「기록 전부 지우기」나 계정 삭제 때 지웁니다</td></tr>
+<tr><td>동기화 번호, 「기록 전부 지우기」 시각</td><td>계정을 삭제할 때</td></tr>
+<tr><td>로그인 세션과 열쇠 해시</td><td>로그아웃했거나 열쇠가 만료(마지막 갱신 뒤 60일)되면 1시간 안에</td></tr>
+<tr><td>진행 중 공부의 오늘 몫</td><td>그 공부가 올라오면 바로, 아니면 마지막 보고 뒤 7일</td></tr>
+<tr><td>다른 폰 시작으로 끝난 공부 표시</td><td>61일 뒤</td></tr>
+<tr><td>처리한 걸림 사건 번호</td><td>48시간 뒤</td></tr>
+<tr><td>친구 알림 10분 제한 기록</td><td>10분이 지난 뒤 1시간마다 하는 정리 때</td></tr>
+<tr><td>신고</td><td>신고한 사람이 계정을 삭제할 때 함께 지웁니다. 신고된 사람이 계정을 삭제하면 신고 기록에서 그 사람의 사용자 번호를 지웁니다. 그 밖에는 처리 기록으로 보관합니다.</td></tr>
+<tr><td>서버 기록(로그)</td><td>크기 기준으로 오래된 것부터 지워집니다(10MB × 3개). 일부 줄에 사용자 번호가 남습니다</td></tr>
+<tr><td>신고 알림</td><td>지금은 메일로 보내지 않고 위 서버 기록(로그)에만 남습니다. 메일 발송을 켜면 이 방침을 고쳐 알립니다.</td></tr>
+<tr><td>데이터베이스 백업</td><td>지금은 따로 백업을 두지 않습니다. 백업을 두게 되면 보관 기간을 이 방침에 적습니다.</td></tr>
+</table>
+<p>지울 때는 데이터베이스에서 행을 삭제합니다. 종이로 출력한 개인정보는 없습니다.</p>
+
+<h2>계정 삭제</h2>
+<p>앱의 <strong>설정 → 계정 → 계정 삭제</strong>에서 「계정 지우기」를 누르면 됩니다. 서버에 닿아야 하고, 닿지 않으면 아무것도 지우지 않습니다. 공부 중에는 할 수 없습니다.</p>
+<ul>
+<li><strong>서버에서 지우는 것</strong>: 계정(닉네임·태어난 해·언어·설정·캐릭터 이름과 색), 로그인 연결, 기기와 푸시 주소, 로그인 세션, 과목, 공부 기록, 사건, 지금 상태, 방 멤버십, 내가 하거나 받은 차단, 내가 한 신고, 알림 처리 기록.</li>
+<li><strong>폰에서 지우는 것</strong>: 공부 기록, 설정, 태어난 해, 눈 재기 값, 내 캐릭터 그림, 로그인 정보.</li>
+<li><strong>남는 것</strong>
+  <ul>
+  <li>내가 만든 방은 가장 먼저 들어온 멤버가 이어받고, 방 이름도 그대로 남습니다. 다른 멤버가 없으면 방을 지웁니다.</li>
+  <li>다른 사람이 나를 신고한 기록은 내 사용자 번호만 지워지고 사유·메모·방 번호는 남습니다. 메일 발송을 켠 뒤에 보낸 신고 메일은 운영자 메일함에 남습니다.</li>
+  <li>서버 기록(로그)의 사용자 번호는 위 보관 기간대로 밀려 지워집니다.</li>
+  <li>폰의 앱 설치 번호는 남습니다. 사람이 아니라 설치 하나를 가리키는 번호이고, 앱을 지우면 함께 지워집니다.</li>
+  </ul></li>
+<li>계정은 지우지 않고 공부 기록만 지우려면 <strong>설정 → 계정 → 기록 전부 지우기</strong>를 씁니다(위 「보관 기간」의 지움 표시 참고).</li>
+<li>Apple 로그인을 썼다면 iPhone 설정의 Apple 계정 화면에서 「Apple 로 로그인」을 쓰는 앱 목록에서 이 앱의 연결을 끊을 수 있습니다(설정 → 내 이름 → 로그인 및 보안 → Apple로 로그인).</li>
+</ul>
+
+<h2>폰 안에 저장되는 것과 백업</h2>
+<ul>
+<li>폰 안의 데이터베이스: 과목, 공부 기록, 사건, 설정, 앱 설치 번호, 눈 재기 값, 내 캐릭터 그림의 위치, 최근에 나온 대사 목록, 아직 서버에 못 올린 기록.</li>
+<li>앱 전용 폴더: 내 캐릭터 그림 4장(사진에서 직접 고른 것), 설치 표시 파일, 내려받은 대사 묶음.</li>
+<li>앱 설정 저장소: 태어난 해, 첫 실행 진행 상태, 소리 설정, 로그인 상태. iPhone 키체인 / Android 암호화 저장소: 로그인 유지용 열쇠.</li>
+<li>홈 화면 위젯: 오늘 날짜, 오늘 순공(초), 하루 목표(초) 숫자 하나만.</li>
+<li><strong>백업</strong>: 데이터베이스, 설치 표시 파일, 내 캐릭터 그림은 iCloud·기기 백업과 기기 이동에서 뺍니다. Android 는 앱 설정 저장소와 암호화 저장소도 뺍니다. iPhone 의 앱 설정 저장소와 키체인은 빼지 않아 복원한 폰에 따라올 수 있지만, 앱은 복원된 설치를 알아보고 「다시 로그인」부터 시작합니다.</li>
+<li>로그아웃하거나 계정을 지우면 폰의 기록과 설정, 눈 재기 값, 내 캐릭터 그림을 지웁니다.</li>
+</ul>
+
+<h2>내가 직접 내보내는 것</h2>
+<ul>
+<li><strong>성적표 이미지</strong>: 「이미지 저장」을 누르면 사진 앱에 저장하고, 공유를 누르면 내가 고른 앱으로 보냅니다. 이미지에는 기본 캐릭터 얼굴과 내 캐릭터 이름·색, 공부 숫자만 들어가고 카메라 영상이나 내 캐릭터 그림은 들어가지 않습니다.</li>
+<li><strong>초대</strong>: 공유 창으로 초대 코드와 링크 글자를 보냅니다. 연락처에는 접근하지 않습니다.</li>
+<li><strong>사진 접근</strong>: 내 캐릭터 그림을 고를 때만 씁니다. 고른 그림은 폰에만 두고 서버로 보내지 않습니다.</li>
+<li>마이크는 쓰지 않습니다.</li>
+</ul>
+
+<h2>다른 회사에 맡기거나 보내는 것</h2>
+<p>개인정보를 팔거나 광고·데이터 회사에 넘기지 않습니다. 서비스를 돌리는 데 필요한 곳은 아래뿐입니다.</p>
+<table>
+<tr><th>받는 곳</th><th>하는 일</th><th>가는 정보</th></tr>
+<tr><td>Apple Inc. (미국)</td><td>Apple 로그인 신원 확인, iPhone 푸시 전달(APNs)</td><td>푸시 주소, 알림 내용(친구 닉네임·사용자 번호·몇 번째·문장·방 번호·사건 번호)</td></tr>
+<tr><td>Google LLC (미국)</td><td>Google 로그인 신원 확인, Android 푸시 전달(FCM)</td><td>Android 푸시 주소와 같은 알림 내용</td></tr>
+<tr><td>서버 운영</td><td>앱 서버와 데이터베이스(서울에 있는 개발자 운영 서버)</td><td>위 「서버에 저장하는 것」 전부. 서버는 Amazon Web Services(서울 리전)의 가상 서버를 빌려 개발자가 직접 운영합니다</td></tr>
+</table>
+<p>알림은 Apple·Google 의 서버를 거치므로 위 알림 내용이 미국으로 전송됩니다(알림을 보낼 때마다, 네트워크로, 전달이 끝나거나 5분이 지나면 버려짐).</p>
+<p><strong>Google 로그인을 고르면</strong> 로그인 화면은 앱 안에 든 Google 로그인 도구가 띄우고, 그 과정에서 Google 이 자기 방침에 따라 정보를 처리합니다. Google 은 이 도구가 사용자 식별값과 IP 주소(대략적 위치 추정, 부정 사용 방지)를 수집한다고 안내하고, 도구에 든 개인정보 명세에는 이름·이메일·전화번호·대략적 위치·식별자·사용 정보 수집을 적어 두었습니다. 이 도구가 수집하는 정보는 Google 이 가집니다. 개발자 서버는 로그인 증표만 받아 확인하고, 그 안의 사용자 식별값만 저장합니다(위 「계정과 로그인」). Google 개인정보처리방침: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></p>
+<p>캐릭터 목소리 일부는 AI 음성 합성으로 미리 만들어 앱에 넣은 파일입니다. 앱과 서버는 실행 중에 AI 서비스를 부르지 않고, 사용자 정보를 AI 서비스에 보내지 않습니다.</p>
+
+<h2>광고 · 분석 · 추적</h2>
+<ul>
+<li>광고가 없습니다. 앱과 서버는 사용 통계·분석 도구나 크래시 리포터를 쓰지 않습니다.</li>
+<li>다른 회사의 앱·웹사이트 데이터와 엮어 추적하지 않고, 광고 식별자를 쓰지 않으며, 「추적 허용」을 묻지 않습니다.</li>
+<li>Google 로그인을 고른 경우 Google 이 하는 처리는 위 문단과 같습니다.</li>
+</ul>
+
+<h2>아동</h2>
+<p><strong>만 14세 미만은 쓸 수 없습니다.</strong> 첫 실행에서 태어난 해(연도만)를 묻고, 올해에서 태어난 해를 뺀 값이 15 미만이면 사용 불가 화면에서 멈추며 서버도 계정을 만들지 않습니다.
+태어난 해는 스스로 입력하는 값이고 따로 확인하지 않습니다. 만 14세 미만의 정보가 저장된 것을 알게 되면 지웁니다.</p>
+
+<h2>이용자의 권리</h2>
+<ul>
+<li>내 기록은 앱의 기록 탭에서 언제든 봅니다.</li>
+<li>닉네임, 설정, 내 캐릭터 이름·색은 설정에서 고칩니다. 태어난 해는 고칠 수 없습니다.</li>
+<li>삭제는 위 「계정 삭제」로 앱에서 바로 합니다.</li>
+<li>그 밖의 열람·정정·삭제·처리 정지 요청은 아래 메일로 보내 주세요.</li>
+</ul>
+
+<h2>안전하게 지키는 방법</h2>
+<ul>
+<li>앱과 서버 사이는 HTTPS 로 통신합니다.</li>
+<li>로그인 유지용 열쇠는 서버에 해시값으로만 저장하고, 폰에서는 iPhone 키체인 / Android 암호화 저장소에 둡니다.</li>
+<li>서버 기록(로그)에는 푸시 주소와 열쇠 모양의 값을 가려서 남깁니다.</li>
+<li>남의 기록이나 내가 멤버가 아닌 방은 읽을 수 없게 서버가 막습니다.</li>
+</ul>
+
+<h2>개인정보 보호책임자 · 문의</h2>
+<p>개인정보 보호책임자: yosep lim</p>
+<p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
+
+<h2>변경</h2>
+<p>이 방침이 바뀌면 이 문서의 최종 수정일을 갱신합니다. 서버로 가는 항목이 늘어나는 변경은 앱 업데이트 때 안내합니다.</p>
+
+<p class="meta"><a href="terms.html">이용약관</a> · <a href="support.html">지원</a></p>
+
+
+<h1 id="en" style="margin-top:4rem">Privacy Policy</h1>
+<p class="lede">WAKE UP (com.heysep.studywatch) · Last updated November 27, 2026</p>
+<p class="lang"><a href="#">한국어</a> · English</p>
+
+<p><strong>Camera video and face/eye values never leave your phone.</strong> Video is never stored; the only camera-related values kept on the phone are two eye-calibration numbers.
+What goes to our server is your account and your study records (times, numbers and short text such as subject names).
+There are no ads, and the app and our server have no analytics or usage-statistics tools and no crash reporter (for Google's processing when you choose Google Sign-In, see "Service providers and transfers").</p>
+<p>WAKE UP is a study timer: with the phone on a stand, the front camera watches your eyes to count the time you actually study, and a character teases you when you doze off.
+In friend rooms you see each other's study time and how many times each person was "caught dozing".</p>
+
+<h2>What the camera does — on the phone only</h2>
+<ul>
+<li>The front camera is analysed on the phone by a face-reading model bundled in the app (Google MediaPipe Face Landmarker). Camera frames, face position and points, how closed your eyes are, and head angle are used in memory and discarded. They are not written to files and not sent over the network. The server has no way to receive them. Before storing app settings, the server drops any entry whose name means camera, face, eye or picture, any text longer than 128 bytes and any list longer than 32 items.</li>
+<li>The only camera-derived values kept on the phone are <strong>two calibration numbers</strong> (your eyes-open and eyes-closed reference) and when they were measured. They stay in the phone's database and are never uploaded.</li>
+<li>The <strong>results</strong> of the camera analysis become study records and do go to the server — as times and numbers, not images:
+  <ul>
+  <li>when a doze warning fired and how many times ("caught"), and whether you cancelled it with "I wasn't dozing"</li>
+  <li>when your face was not visible and the timer paused, and for how long ("away")</li>
+  <li>how much time was watched by the camera and how much was timed without it ("watched / unwatched")</li>
+  <li>your current state (studying · resting · away · none)</li>
+  </ul>
+  Some of this is visible to members of your rooms (see "What room members see").</li>
+</ul>
+
+<h2>Account and sign-in</h2>
+<ul>
+<li>You sign in with Apple or Google. Only when the server cannot be reached can you study alone as a "guest"; guest records stay on the phone.</li>
+<li><strong>Sign in with Apple</strong>: we do not request your name or email.</li>
+<li><strong>Google Sign-In</strong>: we do not request name or email separately, but the identity token Google issues may contain your email address and name. The server checks the token's signature and reads only the issuer, audience, expiry and <strong>user identifier</strong>. It does not store your email or name.</li>
+<li>The server stores the sign-in method (Apple / Google) and that company's user identifier so it can find your account next time. One account can link both.</li>
+<li>Your <strong>birth year</strong> (year only) is sent once, when the account is created. It cannot be changed later and is used only for the age limit (no users under 14) and the spicy-mode lock.</li>
+</ul>
+
+<h2>What the server stores</h2>
+<table>
+<tr><th>Item</th><th>Contents</th><th>Why</th></tr>
+<tr><td>Account</td><td>User number made by the server, nickname (1–12 characters), birth year, app language, sign-up time</td><td>Keep the account, show your name in rooms, age limit, language of alert texts</td></tr>
+<tr><td>Sign-in links</td><td>Sign-in method (Apple / Google), that company's user identifier, when linked</td><td>Sign-in</td></tr>
+<tr><td>Device</td><td>Install number made by the app at install, platform (iOS / Android), push address (see "Push notifications"), last update time</td><td>Tie sessions to a device, deliver friend alerts</td></tr>
+<tr><td>Sign-in sessions</td><td>Session number, install number, start/end time, a hash of the sign-in refresh key (the key itself is not stored) and its expiry</td><td>Keep you signed in, stop stolen keys</td></tr>
+<tr><td>App settings</td><td>Tease level (mild · medium · spicy), timer and break lengths, daily goal, sound and notification options, language, last subject and mode, your character's name and colour.<br>Calibration values and your character pictures are excluded.</td><td>Keep settings across phones</td></tr>
+<tr><td>Subjects</td><td>Subject name, exam date, deleted flag</td><td>Records by subject</td></tr>
+<tr><td>Study records</td><td>Start/end time of each study session, why it ended, mode (focus blocks / free), sound setting (speaker · earphones · quiet), time zone (offset from UTC in minutes), install number that recorded it, and for each counted interval its start/end and whether the camera was watching</td><td>Records and report cards, sync between phones, today's time and ranking in rooms</td></tr>
+<tr><td>Events</td><td>Caught · escape (left the app while studying) · away · mission: kind, time, length, whether a catch was cancelled</td><td>Same</td></tr>
+<tr><td>Current state</td><td>Studying · resting · away · none, whether the camera is watching, today's share of the session in progress (seconds studied, watched/unwatched seconds, caught and escape counts), time zone, expiry</td><td>Show current state and today's time in rooms; one phone at a time</td></tr>
+<tr><td>Friend rooms</td><td>Room name (1–20 characters), invite code, creator, creation time / for each member: join time, "hide my catches" and room alert settings</td><td>Friend rooms</td></tr>
+<tr><td>Blocks</td><td>Who blocked whom, when</td><td>Hide people from each other</td></tr>
+<tr><td>Reports</td><td>Reporter, reported user, room, reason (nickname · room name · harassment · other), one-line note (up to 200 characters), time</td><td>Handle offensive names and harassment</td></tr>
+<tr><td>Alert bookkeeping</td><td>Catch event numbers already handled and when; a record that limits alerts about the same friend to one per 10 minutes</td><td>Never send the same alert twice</td></tr>
+<tr><td>Sync bookkeeping</td><td>A number that goes up whenever your records change, the time of the last "Delete all records", and marks for sessions ended because you started on another phone (session number, install number, end time)</td><td>Keep records in step across phones</td></tr>
+</table>
+
+<h2>What the server does not store</h2>
+<ul>
+<li>Camera video or photos, face points, eye-closure values, calibration values, head angle, your character pictures</li>
+<li>Email, name, phone number, contacts, location (GPS)</li>
+<li>Advertising identifiers (IDFA etc.)</li>
+<li>IP addresses: counted briefly in server memory to rate-limit requests such as sign-in and room-code entry, never written to the database, and gone when the server restarts. The reverse proxy in front of the server is configured not to keep access logs (including IPs).</li>
+</ul>
+
+<h2>What room members see</h2>
+<p>Friend rooms are private and can be joined only with an invite code or link (up to 20 people). Members of the same room see only:</p>
+<ul>
+<li>your nickname and whether you created the room</li>
+<li>your current state (studying · resting · away · none), refreshed every 15 seconds</li>
+<li>today's study time, today's catches, today's escapes, and whether today's time includes unwatched time</li>
+<li>the weekly ranking: that week's catches and camera-watched study time</li>
+<li>an alert when you are caught dozing: your nickname and "Nth time today"</li>
+</ul>
+<p>Turning on "hide my catches" in a room shows your catches and escapes as "private" there, keeps you off that room's ranking, and stops alerts about you to that room. Study time and current state stay visible.</p>
+<p>Anyone holding an invite code or link can see, before joining, the room name, the member count and up to 4 nicknames in join order.</p>
+<p><strong>Not visible to friends</strong>: video or photos, your character pictures, subject names, detailed study times, birth year, chosen tease level. Two people in a block don't see each other in member lists, member counts, rankings or alerts.</p>
+
+<h2>Push notifications</h2>
+<ul>
+<li>A push address is registered only if you allow notifications. iPhone sends its Apple Push Notification service (APNs) device token; Android sends its Google Firebase Cloud Messaging (FCM) registration token. There is no Firebase on iPhone.</li>
+<li>When a friend is caught dozing, the server sends the alert through Apple's or Google's push servers. It contains the friend's nickname and user number, "Nth time today", the finished alert sentence, the room number and the event number — no video, photos, face values or study details. Alerts not delivered within 5 minutes are dropped.</li>
+<li>Logging out (when the server is reachable) and deleting the account remove that phone's push address from the server. If you log out while offline the server cannot know, so for up to 60 days that phone may still get the previous account's friend alerts (nickname and count). Signing in to another account on that phone stops it.</li>
+<li>On Android, Firebase is used only for message delivery; Firebase analytics collection is turned off.</li>
+</ul>
+
+<h2>Reports and blocks</h2>
+<ul>
+<li><strong>Report</strong>: tap a member in a room and choose "Report". The reason and one-line note are stored on the server and emailed to the operator. The email contains the user numbers and nicknames of the reporter and the reported user, the room number and name, the reason and the note. If the server's mail is not configured, the same text goes to the server log instead.</li>
+<li><strong>Block</strong>: we store who blocked whom. Unblock in Settings → Friends → Blocked people.</li>
+</ul>
+
+<h2>Retention and deletion</h2>
+<table>
+<tr><th>Item</th><th>When it is deleted</th></tr>
+<tr><td>Account, sign-in links, devices, settings, subjects, study records, events, room memberships, blocks</td><td>When you delete the account (below). Blocks also when you unblock; memberships also when you leave or the room is deleted</td></tr>
+<tr><td>Records you deleted (deleting a subject, "Delete all records")</td><td>Not removed from the server right away: they stay <strong>marked as deleted</strong> (including subject names and times) so other phones delete them too. They are fully removed when you delete the account. Counted intervals and the in-progress state are removed immediately by "Delete all records"</td></tr>
+<tr><td>Current state</td><td>One row per account, overwritten by the next session. Removed by "Delete all records" or account deletion</td></tr>
+<tr><td>Sync number, time of the last "Delete all records"</td><td>When you delete the account</td></tr>
+<tr><td>Sign-in sessions and key hashes</td><td>Within an hour after logout or key expiry (60 days after the last refresh)</td></tr>
+<tr><td>Today's share of a session in progress</td><td>As soon as that session is uploaded, otherwise 7 days after the last report</td></tr>
+<tr><td>Marks for sessions ended by a start on another phone</td><td>After 61 days</td></tr>
+<tr><td>Handled catch event numbers</td><td>After 48 hours</td></tr>
+<tr><td>10-minute alert limit records</td><td>At the hourly clean-up once the 10 minutes have passed</td></tr>
+<tr><td>Reports</td><td>Deleted with the reporter's account. If the reported person deletes their account, their user number is removed from the report. Otherwise kept as a record of how reports were handled.</td></tr>
+<tr><td>Server log</td><td>Rotated by size, oldest first (10 MB × 3). Some lines contain user numbers</td></tr>
+<tr><td>Report notices</td><td>Not emailed today; they stay only in the server logs above. If email is turned on, this policy will be updated first.</td></tr>
+<tr><td>Database backups</td><td>No separate backups are kept today. If backups are added, their retention will be stated here.</td></tr>
+</table>
+
+<h2>Deleting your account</h2>
+<p>In the app, go to <strong>Settings → Account → Delete account</strong> and tap "Delete my account". The server must be reachable; if it isn't, nothing is deleted. It can't be done during a study session.</p>
+<ul>
+<li><strong>Deleted on the server</strong>: the account (nickname, birth year, language, settings, character name and colour), sign-in links, devices and push addresses, sessions, subjects, study records, events, current state, room memberships, blocks you made or received, reports you made, alert bookkeeping.</li>
+<li><strong>Deleted on the phone</strong>: study records, settings, birth year, calibration values, your character pictures, sign-in data.</li>
+<li><strong>What remains</strong>
+  <ul>
+  <li>Rooms you created pass to the earliest-joined member, with the room name unchanged. A room with no other member is deleted.</li>
+  <li>Reports others made about you lose your user number but keep the reason, note and room number. Report emails sent after email is turned on stay in the operator mailbox.</li>
+  <li>User numbers in the server log rotate out as described above.</li>
+  <li>The app's install number stays on the phone. It identifies an installation, not a person, and is removed when you delete the app.</li>
+  </ul></li>
+<li>To delete only your study records and keep the account, use <strong>Settings → Account → Delete all records</strong> (note the deleted-flag behaviour above).</li>
+<li>If you used Sign in with Apple, you can also disconnect this app from your Apple Account's list of apps using Sign in with Apple in iPhone Settings (Settings → your name → Sign-In &amp; Security → Sign in with Apple).</li>
+</ul>
+
+<h2>Data on your phone and backups</h2>
+<ul>
+<li>The phone's database: subjects, study records, events, settings, the app's install number, calibration values, where your character pictures are stored, recently used lines, records not yet uploaded.</li>
+<li>The app's own folder: your 4 character pictures (picked from Photos), the install marker file, downloaded line packs.</li>
+<li>App preferences: birth year, onboarding progress, sound options, sign-in state. iPhone Keychain / Android encrypted storage: sign-in keys.</li>
+<li>Home-screen widget: one value with today's date, today's study seconds and the daily goal.</li>
+<li><strong>Backups</strong>: the database, the install marker file and your character pictures are excluded from iCloud/device backups and device transfer. On Android, app preferences and encrypted storage are excluded too. On iPhone, app preferences and the Keychain are not excluded and may come along to a restored phone, but the app recognises a restored install and starts with "sign in again".</li>
+<li>Logging out or deleting the account deletes the phone's records, settings, calibration values and character pictures.</li>
+</ul>
+
+<h2>What you send out yourself</h2>
+<ul>
+<li><strong>Report card image</strong>: "Save image" saves it to Photos; Share sends it to the app you choose. The image holds the default character face, your character's name and colour and your study numbers — never camera video or your character pictures.</li>
+<li><strong>Invites</strong>: the share sheet sends the invite code and link as text. The app does not access your contacts.</li>
+<li><strong>Photos access</strong>: used only to pick your character pictures, which stay on the phone and are never uploaded.</li>
+<li>The microphone is not used.</li>
+</ul>
+
+<h2>Service providers and transfers</h2>
+<p>We do not sell personal information or hand it to advertising or data companies. Only these are involved in running the service:</p>
+<table>
+<tr><th>Recipient</th><th>Role</th><th>Data</th></tr>
+<tr><td>Apple Inc. (USA)</td><td>Sign in with Apple identity check; iPhone push delivery (APNs)</td><td>Push address and alert contents (friend's nickname, user number, count, sentence, room number, event number)</td></tr>
+<tr><td>Google LLC (USA)</td><td>Google Sign-In identity check; Android push delivery (FCM)</td><td>Android push address and the same alert contents</td></tr>
+<tr><td>Server hosting</td><td>App server and database (a developer-run server in Seoul, Korea)</td><td>Everything in "What the server stores". The server is a virtual machine rented from Amazon Web Services (Seoul region) and run by the developer</td></tr>
+</table>
+<p>Alerts pass through Apple's and Google's servers, so the alert contents above are transferred to the USA each time an alert is sent, over the network, and are discarded after delivery or after 5 minutes.</p>
+<p><strong>If you choose Google Sign-In</strong>, the sign-in screen is shown by Google's sign-in SDK inside the app, and Google processes information under its own policy. Google says the SDK collects a user identifier and the IP address (to estimate general location for fraud prevention); the SDK's bundled privacy manifest lists name, email, phone number, coarse location, identifiers and usage data. What the SDK collects stays with Google. Our server receives only the identity token, verifies it and stores only the user identifier from it (see "Account and sign-in"). Google Privacy Policy: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a></p>
+<p>Some character voices are files made in advance with AI speech synthesis and bundled in the app. The app and server do not call any AI service while running and never send your information to one.</p>
+
+<h2>Ads, analytics, tracking</h2>
+<ul>
+<li>No ads. The app and our server use no analytics or usage-statistics tools and no crash reporter.</li>
+<li>We do not link your data with other companies' apps or websites to track you, do not use the advertising identifier, and do not show the "Allow tracking" prompt.</li>
+<li>If you choose Google Sign-In, Google's processing is as described above.</li>
+</ul>
+
+<h2>Children</h2>
+<p><strong>The app is not for anyone under 14.</strong> On first launch it asks for your birth year (year only); if the current year minus that year is less than 15, the app stops at a "can't use" screen and the server will not create an account.
+The birth year is self-declared and not verified. If we learn that data of someone under 14 is stored, we delete it.</p>
+
+<h2>Your rights</h2>
+<ul>
+<li>See your records any time in the app's Records tab.</li>
+<li>Change your nickname, settings and character name/colour in Settings. The birth year can't be changed.</li>
+<li>Delete everything in the app as described in "Deleting your account".</li>
+<li>For any other request to access, correct, delete or stop processing, email us below.</li>
+</ul>
+
+<h2>How we protect data</h2>
+<ul>
+<li>App–server traffic uses HTTPS.</li>
+<li>Sign-in keys are stored on the server only as hashes, and on the phone in the iPhone Keychain / Android encrypted storage.</li>
+<li>The server log masks push addresses and key-like values.</li>
+<li>The server blocks reading other people's records or rooms you are not a member of.</li>
+</ul>
+
+<h2>Privacy officer · Contact</h2>
+<p>Privacy officer: yosep lim</p>
+<p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
+
+<h2>Changes</h2>
+<p>When this policy changes we update the date at the top. Changes that add data sent to the server will be announced in an app update.</p>
+
+<p class="meta"><a href="terms.html#en">Terms of Use</a> · <a href="support.html#en">Support</a></p>
+
+</main>
+</body>
+</html>
