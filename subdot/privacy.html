@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서브닷 — 개인정보 처리방침</title>
+<style>
+:root{--paper:#F2F2F7;--ink:#111111;--ink2:#55555A;--line:#DCDCE0;--stamp:#C41E1A}
+@media (prefers-color-scheme:dark){:root{--paper:#121212;--ink:#FFFFFF;--ink2:#A1A1A6;--line:#2C2C2C;--stamp:#EF3B33}}
+body{background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;
+     max-width:44rem;margin:0 auto;padding:44px 20px 80px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}
+h2{font-size:18px;margin:32px 0 8px}
+.sub{color:var(--ink2);margin:0 0 28px}
+ul{padding-left:20px}
+code{font-size:14px;word-break:break-all}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+a{color:var(--stamp)}
+</style></head><body>
+<h1>개인정보 처리방침</h1>
+<p class="sub">서브닷 · Subdot (com.heysep.subdot) · 운영 헤이셉(heysep studio) · 시행 2026년 11월 28일</p>
+
+<p><strong>서브닷은 개인정보를 수집하지 않습니다.</strong> 회원 가입도, 로그인도, 저희가 운영하는 서버도 없습니다.
+입력한 구독 정보는 이 폰 안에만 있습니다.</p>
+
+<h2>기기에만 남는 것</h2>
+<ul>
+  <li><strong>구독 정보.</strong> 이름, 금액, 결제 주기, 첫 결제일, 분류, 그룹, 나눠 내는 인원, 메모.</li>
+  <li><strong>설정.</strong> 알림 설정, 표시 이름(선택), 통화, 테마, 온보딩에서 고른 답(선택).</li>
+  <li><strong>명세서로 구독 찾기.</strong> 고른 카드·은행 내역 파일이나 붙여 넣은 글은 기기 안에서 읽어 반복 결제만 찾습니다.
+      파일 내용은 저장하지 않고 어디로도 보내지 않습니다. 찾은 구독 중 직접 고른 것만 구독 정보로 저장됩니다.</li>
+  <li><strong>홈 화면 위젯(안드로이드).</strong> 다가오는 결제 몇 건의 이름·날짜·금액을 위젯이 읽도록 기기 안에 사본으로 둡니다.</li>
+</ul>
+<p>이 정보는 월·연 합계, 결제일 달력, 결제 전 알림에만 쓰입니다. 알림은 기기 안에서 예약되며 밖으로 나가지 않습니다.</p>
+
+<h2>밖으로 나가는 요청 — 환율 조회</h2>
+<p>앱 통화와 다른 통화로 적은 구독이 있을 때만, 합계를 앱 통화로 바꾸려고 공개 환율 서버에 환율을 묻습니다.</p>
+<ul>
+  <li>받는 곳: Frankfurter(<code>api.frankfurter.dev</code>). 유럽중앙은행 고시 환율을 돌려주는 공개 서비스이며 저희 서버가 아닙니다.</li>
+  <li>보내는 것: 통화 코드 목록뿐입니다. 요청 주소는 모든 사용자에게 같습니다 —
+      <code>https://api.frankfurter.dev/v1/latest?base=EUR&amp;symbols=KRW,USD,JPY,GBP</code>.
+      구독 이름·금액·결제일·메모는 보내지 않습니다.</li>
+  <li>인터넷 요청이라 기기의 IP 주소와 일반 통신 헤더가 그 서버에 닿습니다. HTTPS로 암호화됩니다.</li>
+  <li>성공하면 12시간 동안 다시 묻지 않고, 받은 환율표는 기기에 두어 인터넷이 없을 때 씁니다. 다른 통화 구독이 없으면 요청하지 않습니다.</li>
+</ul>
+
+<h2>광고와 분석</h2>
+<p>없습니다. 광고 SDK, 분석 SDK, 크래시 리포터가 모두 없습니다.</p>
+
+<h2>결제</h2>
+<p>Pro 평생 이용권은 Google Play(또는 Apple App Store) 결제로만 처리되는 1회 결제입니다.
+결제 정보는 저희가 볼 수 없고, 앱은 스토어가 알려 주는 「구매함」 여부만 기기에 기억합니다.</p>
+
+<h2>권한</h2>
+<ul>
+  <li><strong>알림</strong> — 결제 전 알림을 띄우는 데에만 씁니다. 거부해도 다른 기능은 그대로입니다. 「금액 숨기기」를 켜면 알림의 금액도 가립니다.</li>
+  <li><strong>인터넷</strong> — 환율 조회와 스토어 결제에만 씁니다.</li>
+</ul>
+
+<h2>보관과 삭제</h2>
+<p>정보는 지우기 전까지 기기에 남습니다. 앱의 「더보기 → 모든 데이터 지우기」나 앱 삭제로 모두 사라집니다.
+기기 밖에 사본이 없으므로 저희에게 요청·열람·삭제할 정보도 없습니다.
+「백업 복사」는 구독 정보를 클립보드에 글자로 복사할 뿐이며, 붙여 넣은 곳의 보관은 그 서비스의 정책을 따릅니다.</p>
+
+<h2>변경</h2>
+<p>이 방침이 바뀌면 이 페이지와 앱 업데이트 설명에 알립니다.</p>
+
+<footer>문의: <a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a> · 운영자: 헤이셉(구글 플레이 개발자 이름 heysep studio)</footer>
+</body></html>
