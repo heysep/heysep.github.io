@@ -8,47 +8,188 @@
 </head>
 <body>
 <main>
-
 <h1>개인정보처리방침</h1>
-<p class="lede">교대노트 (GyodaeNote) · 최종 수정 2026년 9월 2일</p>
+<p class="lede">교대노트 (GyodaeNote) · 최종 수정 2026년 11월 29일 · <a href="#en">English</a></p>
 
-<p><strong>기록은 기기 안에만 있습니다.</strong> 계정도 로그인도 서버도 없습니다.
-교대노트은 교대근무표를 기록하고 나이트 전후 수면 계획을 보여주는 앱입니다.</p>
+<p><strong>근무 기록은 기기와 내 iCloud에 저장됩니다.</strong> 계정도 로그인도 없습니다.
+설정에서 「근무표 공유」를 켠 경우에만 근무표 사본이 개발자의 서버에 올라가고, 끄면 지워집니다.
+교대노트는 교대근무표를 기록하고 나이트 전후 수면 계획을 보여주는 앱입니다.</p>
 
 <h2>수집하지 않는 것</h2>
 <ul>
-<li>이름, 이메일, 전화번호, 생년월일 등 신원 정보</li>
-<li>위치, 연락처, 통화·메시지 기록</li>
+<li>이메일, 전화번호, 생년월일 등 신원 정보 (근무표 공유를 켤 때 직접 적는 「보여줄 이름」은 아래 「근무표 공유」 참고)</li>
+<li>위치, 연락처, 사진 보관함, 통화·메시지 기록</li>
 <li>사용 통계·분석 도구·크래시 리포터 (넣지 않았습니다)</li>
 </ul>
 
-<h2>기기 안에만 저장되는 것</h2>
+<h2>기기와 iCloud에 저장되는 것</h2>
 <table>
 <tr><th>항목</th><th>어디에</th></tr>
-<tr><td>근무 종류(이름·색·시각), 날짜별 근무표, 수면 기본 시각 설정</td><td>앱 전용 저장 공간의 JSON 파일 하나</td></tr>
+<tr><td>근무 종류(이름·약자·색·시각), 날짜별 근무표, 날짜 메모, 근무 알람 설정, 급여 계산 설정(시급·수당), 수면 기본 시각, 근무표 공유 설정, 추가한 친구 목록(공유 코드·이름)</td><td>기기의 앱 전용 저장 공간, 그리고 사용자 본인의 iCloud(같은 Apple ID 기기 사이 백업·복원). iCloud 데이터는 Apple 이 보관하며 개발자는 볼 수 없습니다.</td></tr>
+<tr><td>내려받은 친구 근무표 사본, 광고 제거 구매 여부, 광고 노출 순서, 아이폰 캘린더 연동을 켰는지</td><td>이 기기에만</td></tr>
+<tr><td>위젯·애플워치에 보여줄 근무·잠 계획 요약</td><td>기기 안, 그리고 짝지은 애플워치로만 전달</td></tr>
 </table>
-<p><strong>앱을 삭제하면 위 항목은 기기에서 함께 삭제됩니다.</strong> 저희 쪽에 사본이 없어 복구해 드릴 수 없습니다.
-설정 화면의 「내보내기」로 JSON 파일을 직접 보관할 수 있습니다.</p>
+<p><strong>앱을 삭제하면 기기의 기록은 함께 삭제됩니다.</strong> 같은 Apple ID 로 다시 설치하면 iCloud 에서 복원됩니다.
+개발자는 근무 기록을 따로 보관하지 않아 복구해 드릴 수 없습니다. 설정 화면의 「내보내기」로 JSON 파일을 직접 보관할 수 있습니다.</p>
+
+<h2>근무표 공유 (선택 기능)</h2>
+<p>설정에서 <strong>「내 근무표 공유」를 켠 경우에만</strong> 아래 정보가 개발자가 운영하는 서버에 올라갑니다.
+근무가 바뀔 때마다 새 사본으로 갈아 끼웁니다.</p>
+<ul>
+<li>사용자가 직접 적은 <strong>보여줄 이름</strong></li>
+<li><strong>근무 종류</strong>: 이름, 약자, 색, 시작·종료 시각, 근무 여부</li>
+<li><strong>날짜별 근무</strong>: 지난달 1일부터 3개월 뒤 말일까지</li>
+<li><strong>날짜 메모</strong>: 「메모도 함께 공유」를 따로 켠 경우에만</li>
+</ul>
+<p>급여 설정, 근무 알람, 수면 설정은 올라가지 않습니다.
+이 정보는 무작위로 만든 공유 코드에 묶여 저장되며, 이메일·전화번호·기기 식별자 같은 계정 정보와 연결되지 않습니다.
+링크를 가진 사람만 볼 수 있고, 보기 페이지는 검색엔진에 노출되지 않도록 설정되어 있으며 외부 스크립트·추적 도구를 불러오지 않습니다.</p>
+<p><strong>보관 기간과 삭제</strong></p>
+<ul>
+<li>공유를 끄면 서버의 사본을 즉시 삭제합니다. 인터넷에 연결되어 있지 않으면 다음에 연결될 때 삭제합니다.</li>
+<li>180일 동안 갱신되지 않은 공유는 자동으로 삭제합니다. 공유를 켰지만 근무표가 한 번도 올라가지 않은 빈 공유는 하루 뒤 삭제합니다.</li>
+<li>친구가 공유를 끄면 내 기기에 저장된 그 친구의 근무표 사본도 다음 새로고침 때 지워집니다.</li>
+<li>삭제를 요청하려면 아래 문의처로 공유 링크를 알려 주세요. 해당 공유를 삭제합니다.</li>
+</ul>
+<p><strong>친구 근무표 받기</strong> — 친구가 보낸 링크로 근무표를 추가하면, 앱이 그 공유 코드로 서버에서 친구의 근무표를 내려받아 기기에 저장합니다.
+이때 서버로 보내는 것은 공유 코드뿐이며, 내 근무표는 올라가지 않습니다.</p>
+<p><strong>서버가 남기지 않는 것</strong> — 서버는 IP 주소·공유 코드·요청 내용을 로그로 남기지 않습니다.
+과도한 요청을 막기 위해 IP 주소별 요청 횟수를 메모리에서 잠시 세지만 저장하지 않습니다.
+근무표를 고칠 때 쓰는 쓰기 키는 원문이 아닌 해시값만 저장합니다.
+서버는 Amazon Web Services(AWS) 서울 리전(대한민국)의 클라우드에서 개발자가 직접 운영합니다.</p>
+
+<h2>아이폰 캘린더 (선택 기능)</h2>
+<p>설정 › 아이폰 캘린더를 켠 경우에만 캘린더 접근 권한을 요청합니다. iOS 17 이상에서는 「전체 접근」이 필요합니다 —
+앱이 넣은 일정을 다시 읽어야 근무표를 고칠 때 일정을 중복 없이 바꿀 수 있기 때문입니다.
+앱은 따로 만든 「교대노트」 캘린더에만 근무 일정(근무 이름, 시작·종료 시각)을 쓰고 읽으며, 다른 캘린더의 일정은 읽거나 바꾸지 않습니다.
+캘린더 데이터는 개발자에게 전송되지 않습니다(사용자가 iCloud 캘린더를 쓰면 Apple 이 기기 사이에 동기화합니다).
+끄면 앱이 넣은 근무 일정을 지웁니다. 권한은 설정 앱 › 교대노트 › 캘린더에서 언제든 거둘 수 있습니다.</p>
+
+<h2>근무 알람 (기기 알림)</h2>
+<p>근무 알람을 켜면 알림 권한을 요청하고, 알림을 기기 안에서 미리 예약합니다. 알림 내용(근무 이름·시작 시각)은 기기에서 만들어지며,
+푸시 서버를 쓰지 않아 개발자에게 아무것도 전송되지 않습니다.</p>
+
+<h2>근무표 이미지 공유</h2>
+<p>이번 달 근무표 이미지는 기기에서 만들어 iOS 공유 화면으로 넘깁니다. 개발자 서버로 보내지 않습니다.
+공유 화면에서 「이미지 저장」을 고르면 iOS 가 사진 추가 권한을 묻습니다. 앱은 사진 보관함을 읽지 않습니다.</p>
+
+<h2>광고 제거 구매</h2>
+<p>광고 제거는 한 번 사면 계속 쓰는 구매(비소모성)입니다. 결제는 Apple 이 App Store 에서 처리하며, 개발자는 카드 번호 등 결제 정보를 받지 않습니다.
+구매 여부는 기기에 저장되고, 새 기기에서는 「구매 복원」으로 Apple 에서 다시 확인합니다.
+광고 제거를 구매하면 광고가 사라지고, 다음 실행부터는 광고 SDK 를 시작하지 않으며 광고 동의 양식과 「추적 허용」도 묻지 않습니다.</p>
 
 <h2>광고</h2>
-<p>이 앱은 무료이며 <strong>Google AdMob 광고</strong>로 운영됩니다. 광고 SDK 는 광고를 보여주기 위해
+<p>광고 제거를 구매하지 않은 경우, 이 앱은 <strong>Google AdMob 광고</strong>로 운영됩니다. 광고 SDK 는 광고를 보여주기 위해
 기기 정보(모델·OS 버전·언어), 앱 이름, 대략적인 위치(IP 기반), 광고 상호작용 정보를 Google 에 전송합니다.</p>
-<p>앱은 처음 실행 뒤 iOS 「추적 허용」(App Tracking Transparency) 을 한 번 묻습니다.
+<p>유럽경제지역(EEA)·영국 등 동의가 필요한 지역에서는 광고를 요청하기 전에 Google 의 동의 양식(User Messaging Platform)을 먼저 보여 줍니다.
+고른 내용은 앱의 설정 › 광고 개인정보 설정에서 언제든 바꿀 수 있습니다.</p>
+<p>그다음 iOS 「추적 허용」(App Tracking Transparency) 을 한 번 묻습니다.
 허용하면 <strong>광고 식별자(IDFA)</strong>가 맞춤 광고에 쓰이고, 허용하지 않으면 맞춤이 아닌 일반 광고가 나옵니다.
-<strong>어느 쪽이든 앱의 모든 기능은 똑같이 쓸 수 있습니다.</strong> 설정 앱 → 개인정보 보호 → 추적에서 언제든 바꿀 수 있습니다.</p>
+<strong>어느 쪽이든 앱의 모든 기능은 똑같이 쓸 수 있습니다.</strong> 설정 앱 → 개인정보 보호 및 보안 → 추적에서 언제든 바꿀 수 있습니다.</p>
 <p>Google 의 광고 데이터 처리 방침: <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a></p>
 
 <h2>아동</h2>
 <p>만 14세 미만을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
 
 <h2>변경</h2>
-<p>이 방침이 바뀌면 이 문서의 최종 수정일을 갱신합니다. 수집 항목이 늘어나는 변경은 앱 업데이트 시 안내합니다.</p>
+<p>이 방침이 바뀌면 이 문서의 최종 수정일을 갱신합니다. 수집 항목이 늘어나는 변경은 앱 업데이트 시 안내합니다.
+2026년 11월 29일: 1.4 의 근무표 공유·아이폰 캘린더·근무 알람·이미지 공유·광고 제거 구매·광고 동의 양식에 관한 내용을 더하고, iCloud 백업을 밝혔습니다.</p>
 
 <h2>문의</h2>
 <p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
 
-<p class="meta"><a href="support.html">지원</a></p>
+<h2 id="en" lang="en">Privacy Policy (English)</h2>
+<div lang="en">
+<p class="lede">Shift Note (GyodaeNote) · Last updated November 29, 2026</p>
 
+<p><strong>Your shift records are stored on your device and in your own iCloud.</strong> There is no account and no login.
+Only if you turn on Schedule Sharing in Settings is a copy of your schedule uploaded to the developer's server, and turning it off deletes it.</p>
+
+<h3>What we don't collect</h3>
+<ul>
+<li>Email address, phone number, date of birth or other identity information (for the display name you type when you turn on sharing, see "Schedule Sharing")</li>
+<li>Location, contacts, your photo library, call or message history</li>
+<li>Usage analytics, analytics SDKs or crash reporters (none are included)</li>
+</ul>
+
+<h3>What is stored on your device and in iCloud</h3>
+<table>
+<tr><th>Data</th><th>Where</th></tr>
+<tr><td>Shift types (name, abbreviation, color, times), your schedule, day notes, shift alarm settings, pay settings (hourly wage, allowances), default sleep times, sharing settings, the list of friends you added (share code and name)</td><td>The app's private storage on your device, and your own iCloud (backup and restore across devices with the same Apple ID). iCloud data is held by Apple; the developer cannot see it.</td></tr>
+<tr><td>Downloaded copies of friends' schedules, whether you bought Remove Ads, ad display order, whether iPhone Calendar sync is on</td><td>This device only</td></tr>
+<tr><td>The shift and sleep summary shown in widgets and on Apple Watch</td><td>On the device, and sent only to your paired Apple Watch</td></tr>
+</table>
+<p><strong>Deleting the app deletes the records on that device.</strong> Reinstalling with the same Apple ID restores them from iCloud.
+The developer keeps no copy of your records and cannot recover them. You can keep your own copy with Export (JSON) in Settings.</p>
+
+<h3>Schedule Sharing (optional)</h3>
+<p><strong>Only if you turn on "Share My Schedule"</strong> in Settings, the following is uploaded to a server operated by the developer,
+and replaced with a fresh copy whenever your schedule changes:</p>
+<ul>
+<li>the <strong>display name</strong> you type</li>
+<li>your <strong>shift types</strong>: name, abbreviation, color, start and end time, work or not</li>
+<li><strong>which shift falls on each date</strong>, from the first day of last month to the last day of the month three months ahead</li>
+<li>your <strong>day notes</strong>, only if you also turn on "Share notes too"</li>
+</ul>
+<p>Pay settings, shift alarms and sleep settings are never uploaded.
+The data is stored under a randomly generated share code and is not linked to any account, email address, phone number or device identifier.
+Only people who have the link can see it. The viewing page is set not to be indexed by search engines and loads no third-party scripts or trackers.</p>
+<p><strong>Retention and deletion</strong></p>
+<ul>
+<li>Turning sharing off deletes the server copy immediately, or the next time your device is online.</li>
+<li>Shares not updated for 180 days are deleted automatically. A share that was turned on but never received a schedule is deleted after one day.</li>
+<li>When a friend stops sharing, the copy of their schedule saved on your device is removed at the next refresh.</li>
+<li>To request deletion, send us the share link using the contact details below and we will delete that share.</li>
+</ul>
+<p><strong>Adding a friend's schedule</strong> — when you add a schedule from a link, the app downloads it from the server using its share code
+and saves it on your device. Only the share code is sent; your own schedule is not uploaded.</p>
+<p><strong>What the server does not keep</strong> — the server does not log IP addresses, share codes or request contents.
+To prevent abuse it counts requests per IP address in memory for a short time and does not store them.
+The write key used to update a shared schedule is stored only as a hash.
+The server runs on Amazon Web Services (AWS) cloud infrastructure in Seoul, South Korea, and is operated by the developer.</p>
+
+<h3>iPhone Calendar (optional)</h3>
+<p>The app asks for Calendar access only if you turn on Settings › iPhone Calendar. On iOS 17 and later it needs Full Access:
+the app has to read back the events it created so that editing your schedule updates them instead of duplicating them.
+The app writes and reads shift events (shift name, start and end time) only in its own "Shift Note" calendar, and never reads or changes events in your other calendars.
+Calendar data is not sent to the developer (if you use iCloud Calendar, Apple syncs it between your devices).
+Turning the option off removes the shift events the app added. You can revoke access at any time in the Settings app › Shift Note › Calendars.</p>
+
+<h3>Shift alarms (local notifications)</h3>
+<p>If you turn on shift alarms, the app asks for notification permission and schedules the notifications on your device in advance.
+Their content (shift name and start time) is created on the device. No push server is used and nothing is sent to the developer.</p>
+
+<h3>Sharing the month as an image</h3>
+<p>The month image is created on your device and handed to the iOS share sheet. It is not sent to the developer's server.
+If you choose "Save Image", iOS asks for permission to add it to Photos. The app never reads your photo library.</p>
+
+<h3>Remove Ads purchase</h3>
+<p>Remove Ads is a one-time, non-consumable purchase. Payment is processed by Apple through the App Store; the developer never receives your card or other payment details.
+Whether you bought it is stored on your device, and Restore Purchases checks it with Apple on a new device.
+After you buy it, ads disappear, and from the next launch the app no longer starts the ads SDK or shows the ad consent form or the tracking request.</p>
+
+<h3>Ads</h3>
+<p>Unless you buy Remove Ads, the app is supported by <strong>Google AdMob</strong>. To show ads, the ads SDK sends Google device information
+(model, OS version, language), the app name, approximate location (based on IP address) and ad interaction data.</p>
+<p>In regions that require consent, such as the European Economic Area and the UK, Google's consent form (User Messaging Platform) is shown before any ad is requested.
+You can change your choices at any time in the app's Settings › Ad privacy choices.</p>
+<p>After that, the app asks once for iOS App Tracking Transparency permission. If you allow it, the advertising identifier (IDFA) is used for personalized ads;
+if not, you see non-personalized ads. <strong>Either way, every feature works the same.</strong> You can change this at any time in the Settings app → Privacy &amp; Security → Tracking.</p>
+<p>How Google uses ad data: <a href="https://policies.google.com/technologies/ads" rel="noopener">policies.google.com/technologies/ads</a></p>
+
+<h3>Children</h3>
+<p>The app is not directed at children under 14, and we do not knowingly collect children's personal information.</p>
+
+<h3>Changes</h3>
+<p>When this policy changes, we update the date at the top. Changes that add new kinds of collected data are announced in an app update.
+November 29, 2026: added Schedule Sharing, iPhone Calendar, shift alarms, image sharing, the Remove Ads purchase and the ad consent form from version 1.4, and described iCloud backup.</p>
+
+<h3>Contact</h3>
+<p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
+<p>You can also reach us through the <a href="support.html">support page</a>.</p>
+</div>
+
+<p class="meta"><a href="support.html">지원</a></p>
 </main>
 </body>
 </html>
