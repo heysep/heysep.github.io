@@ -1,21 +1,53 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIX 알림 개인정보 처리방침</title>
-<style>body{font-family:-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.7;color:#111827}h1{font-size:24px}h2{font-size:17px;margin-top:28px}small{color:#5B6472}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #E5E7EB;padding:8px 6px;text-align:left;vertical-align:top}</style></head><body>
-<h1>VIX 알림 개인정보 처리방침</h1><small>시행일 2026-09-22 · 개발자 yosep lim (limyosep0274@gmail.com)</small>
-<h2>계정</h2><p>VIX 알림에는 계정·로그인·이메일 인증이 없습니다. 이름·이메일·전화번호·광고 식별자(IDFA)를 수집하지 않습니다.</p>
-<h2>기기를 떠나는 정보</h2><p>푸시 알림을 보내려면 서버가 이 기기를 알아야 합니다. 아래 다섯 가지만 개발자가 운영하는 서버(checkup-prod, 서울)로 전송·저장됩니다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIX 알림 개인정보 처리방침 · VIX Alert Privacy Policy</title>
+<style>body{font-family:-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.7;color:#111827}h1{font-size:24px}h2{font-size:17px;margin-top:28px}small{color:#5B6472}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid #E5E7EB;padding:8px 6px;text-align:left;vertical-align:top}nav{font-size:15px;margin-bottom:8px}a{color:#007AFF}hr{border:0;border-top:1px solid #E5E7EB;margin:48px 0}</style></head><body>
+<nav>한국어 · <a href="#en" lang="en">English</a></nav>
+<h1>VIX 알림 개인정보 처리방침</h1><small>시행일 2026-12-02(개정, 최초 2026-09-22) · 개발자 yosep lim (limyosep0274@gmail.com)</small>
+<p>VIX 알림은 iPhone(iOS)과 안드로이드에서 같은 방식으로 동작합니다. 플랫폼마다 다른 점은 아래에 따로 적었습니다.</p>
+<h2>계정</h2><p>VIX 알림에는 계정·로그인·이메일 인증이 없습니다. 이름·이메일·전화번호·광고 식별자(iOS IDFA, 안드로이드 광고 ID)를 수집하지 않습니다.</p>
+<h2>기기를 떠나는 정보</h2><p>푸시 알림을 보내려면 서버가 이 기기를 알아야 합니다. 아래 항목만 개발자가 운영하는 서버(checkup-prod, 서울)로 전송·저장됩니다.</p>
 <table><tr><th>항목</th><th>왜 필요한가</th></tr>
-<tr><td>기기 식별자(앱이 만든 UUID, 기기 Keychain 보관)</td><td>이 기기의 알림·이력을 묶는 유일한 열쇠. Apple 의 기기 ID·IDFA 가 아닙니다</td></tr>
-<tr><td>APNs 푸시 토큰</td><td>Apple 푸시 서비스로 이 기기에 알림을 보내기 위해</td></tr>
-<tr><td>시간대(예: Asia/Seoul)</td><td>알림 본문의 한국 시각 표기</td></tr>
+<tr><td>기기 식별자(앱이 만든 UUID. iOS 는 Keychain, 안드로이드는 앱 저장소에 보관)</td><td>이 기기의 알림·이력을 묶는 유일한 열쇠. 운영체제의 기기 ID·광고 ID 가 아닙니다</td></tr>
+<tr><td>푸시 토큰(iOS: APNs 토큰, 안드로이드: Firebase Cloud Messaging 토큰)</td><td>Apple 푸시 서비스(APNs) 또는 Google Firebase Cloud Messaging(FCM)으로 이 기기에 알림을 보내기 위해. 알림 권한을 거부하면 토큰 없이 등록됩니다</td></tr>
+<tr><td>플랫폼(ios 또는 android)</td><td>어느 푸시 서비스로 보낼지 고르기 위해</td></tr>
+<tr><td>시간대(예: Asia/Seoul)</td><td>알림 본문의 괄호 안 시각을 기기 시간대로 쓰기 위해</td></tr>
+<tr><td>앱 언어(ko 또는 en)</td><td>알림 본문을 앱과 같은 언어로 쓰기 위해</td></tr>
 <tr><td>앱 버전</td><td>호환성·장애 진단</td></tr>
-<tr><td>알림 조건(임계값·방향·켜짐 여부)</td><td>서버가 지수를 지켜보다가 조건이 되면 발송</td></tr></table>
-<p>이 정보로 사용자를 식별하거나 다른 데이터와 결합하지 않습니다.</p>
-<h2>서버에 남는 기록과 보관 기간</h2><p>알림이 발송되면 도달 시각·값·발송 결과(APNs 응답)가 이력으로 남습니다. 발송 이력은 <b>90일</b> 뒤 서버가 자동 삭제합니다. 기기 정보와 알림 조건은 사용자가 지울 때까지 보관됩니다.</p>
-<h2>삭제</h2><p>앱의 설정 → <b>「기기 데이터 삭제」</b>를 누르면 서버의 기기 정보·알림 조건·이력이 즉시 전부 삭제됩니다. 앱을 삭제해도 서버 기록은 남을 수 있으므로, 남기고 싶지 않다면 삭제 전에 이 메뉴를 먼저 눌러 주세요. 이메일로 요청해도 삭제해 드립니다.</p>
+<tr><td>알림 조건(임계값·방향·켜짐 여부)</td><td>서버가 지수를 지켜보다가 조건이 되면 발송</td></tr>
+<tr><td>알림 수신 시각(앱이 열려 있을 때 받은 알림)</td><td>이력에 「지수 시각 → 수신」 지연을 보여 주고 발송이 늦지 않은지 확인하기 위해</td></tr></table>
+<p>이 정보로 사용자를 식별하거나 다른 데이터와 결합하지 않습니다. 안드로이드에서는 푸시 전달을 위해 기기 토큰과 알림 본문이 Google FCM 을 거칩니다. FCM 은 동작을 위해 설치별 식별자(Firebase 설치 ID)·앱 버전·기기 정보(운영체제 버전·기종)를 Google 로 보냅니다(<a href="https://firebase.google.com/docs/android/play-data-disclosure">Google 안내</a>).</p>
+<h2>서버에 남는 기록과 보관 기간</h2><p>알림이 발송되면 도달 시각·값·발송 결과(APNs 또는 FCM 응답)가 이력으로 남습니다. 발송 이력은 <b>90일</b> 뒤 서버가 자동 삭제합니다. 기기 정보와 알림 조건은 사용자가 지울 때까지 보관됩니다. 푸시 서비스가 토큰이 무효라고 응답하면(앱을 지운 기기) 그 기기는 비활성화되어 더 이상 발송하지 않습니다.</p>
+<h2>삭제</h2><p>앱(iOS·안드로이드)의 설정 → <b>「기기 데이터 삭제」</b>를 누르면 서버의 기기 정보·알림 조건·이력이 즉시 전부 삭제됩니다. 앱을 삭제해도 서버 기록은 남을 수 있으므로, 남기고 싶지 않다면 삭제 전에 이 메뉴를 먼저 눌러 주세요. 앱을 이미 지운 경우에는 아래 이메일로 요청해 주시면 삭제해 드립니다.</p>
 <h2>시세 데이터</h2><p>VIX 지수는 개발자 서버가 CNBC·Cboe 공개 시세 서비스에서 받아 앱에 전달합니다. 앱이 외부 시세 서비스에 직접 접속하지 않으며, 그 요청에 사용자 정보가 포함되지 않습니다. 신호 이력은 Cboe·Nasdaq 의 과거 일봉으로 서버가 계산합니다.</p>
-<h2>결제</h2><p>Pro 는 Apple 인앱 결제(StoreKit, 비소모성 1회 결제)로 처리되며 개발자 서버는 결제·영수증 정보를 받지 않습니다. 환불은 Apple 에 요청합니다.</p>
-<h2>추적·광고·분석</h2><p>없습니다. 분석 SDK·광고 SDK·제3자 추적을 넣지 않았습니다.</p>
+<h2>결제</h2><p>Pro 는 1회 결제 상품이며 구독이 아닙니다. iOS 는 Apple 인앱 결제(StoreKit, 비소모성), 안드로이드는 Google Play 결제(일회성 인앱 상품)로 처리됩니다. 개발자 서버는 결제·영수증 정보를 받지 않습니다. 환불은 결제한 스토어(Apple 또는 Google Play)에 요청합니다.</p>
+<h2>추적·광고·분석</h2><p>없습니다. 분석 SDK·광고 SDK·제3자 추적을 넣지 않았습니다. 안드로이드 앱의 Firebase 는 푸시(FCM)에만 씁니다.</p>
 <h2>어린이</h2><p>만 14세 미만을 대상으로 하지 않습니다.</p>
 <h2>변경</h2><p>방침이 바뀌면 이 페이지의 시행일을 갱신합니다.</p>
 <h2>문의</h2><p>limyosep0274@gmail.com</p>
+
+<hr>
+<section id="en" lang="en">
+<nav><a href="#" lang="ko">한국어</a> · English</nav>
+<h1>VIX Alert Privacy Policy</h1><small>Effective 2026-12-02 (revised; first published 2026-09-22) · Developer: yosep lim (limyosep0274@gmail.com)</small>
+<p>VIX Alert works the same way on iPhone (iOS) and Android. Where the platforms differ, it is noted below.</p>
+<h2>Account</h2><p>VIX Alert has no account, login or email verification. We do not collect your name, email address, phone number or advertising identifier (iOS IDFA, Android advertising ID).</p>
+<h2>What leaves your device</h2><p>To send push notifications, our server needs to know this device. Only the items below are sent to and stored on a server run by the developer (checkup-prod, Seoul, South Korea).</p>
+<table><tr><th>Item</th><th>Why it is needed</th></tr>
+<tr><td>Device identifier (a UUID created by the app, kept in the Keychain on iOS and in app storage on Android)</td><td>The only key that ties this device's alerts and history together. It is not the operating system's device ID or advertising ID</td></tr>
+<tr><td>Push token (iOS: APNs token, Android: Firebase Cloud Messaging token)</td><td>To deliver alerts to this device through Apple Push Notification service (APNs) or Google Firebase Cloud Messaging (FCM). If you deny notification permission, the device is registered without a token</td></tr>
+<tr><td>Platform (ios or android)</td><td>To choose which push service to use</td></tr>
+<tr><td>Time zone (e.g. America/New_York)</td><td>To show the time in brackets in the alert text in your device's time zone</td></tr>
+<tr><td>App language (ko or en)</td><td>To write the alert text in the same language as the app</td></tr>
+<tr><td>App version</td><td>Compatibility and troubleshooting</td></tr>
+<tr><td>Alert conditions (threshold, direction, on/off)</td><td>So the server can watch the index and send the alert when the condition is met</td></tr>
+<tr><td>Alert receipt time (for alerts received while the app is open)</td><td>To show the delay from index time to receipt in history and to check that alerts are not sent late</td></tr></table>
+<p>We do not use this information to identify you and do not combine it with other data. On Android, the device token and the alert text pass through Google FCM to deliver the push. To work, FCM sends a per-installation identifier (Firebase installation ID), the app version and device information (OS version, model) to Google (<a href="https://firebase.google.com/docs/android/play-data-disclosure">Google's notice</a>).</p>
+<h2>Records kept on the server and retention</h2><p>When an alert is sent, the crossing time, the value and the delivery result (the APNs or FCM response) are kept as history. Delivery history is deleted automatically after <b>90 days</b>. Device information and alert conditions are kept until you delete them. If the push service reports that a token is no longer valid (the app was removed), the device is deactivated and no more alerts are sent to it.</p>
+<h2>Deletion</h2><p>In the app (iOS and Android), Settings → <b>"Delete device data"</b> immediately deletes this device's information, alert conditions and history from the server. Removing the app may leave server records behind, so use this menu first if you do not want them kept. If you have already removed the app, email us and we will delete your data.</p>
+<h2>Market data</h2><p>The developer's server receives the VIX index from public CNBC and Cboe quote services and passes it to the app. The app does not connect to outside quote services directly, and those requests contain no information about you. Signal history is computed on the server from Cboe and Nasdaq historical daily prices.</p>
+<h2>Purchases</h2><p>Pro is a one-time purchase, not a subscription. On iOS it is handled by Apple In-App Purchase (StoreKit, non-consumable); on Android by Google Play Billing (one-time in-app product). The developer's server never receives payment or receipt information. Refunds are requested from the store you paid through (Apple or Google Play).</p>
+<h2>Tracking, ads and analytics</h2><p>None. The app contains no analytics SDK, no ad SDK and no third-party tracking. On Android, Firebase is used only for push delivery (FCM).</p>
+<h2>Children</h2><p>The app is not directed at children under 14.</p>
+<h2>Changes</h2><p>If this policy changes, the effective date on this page is updated.</p>
+<h2>Contact</h2><p>limyosep0274@gmail.com</p>
+</section>
 </body></html>
