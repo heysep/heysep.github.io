@@ -9,7 +9,7 @@
 <body>
 <main>
 <h1>개인정보처리방침</h1>
-<p class="lede">교대노트 (GyodaeNote) · 최종 수정 2026년 12월 2일 · <a href="#en">English</a></p>
+<p class="lede">교대노트 (GyodaeNote) · 최종 수정 2026년 12월 14일 · <a href="#en">English</a></p>
 
 <p><strong>근무 기록은 기기와 내 iCloud에 저장됩니다.</strong> 계정도 로그인도 없습니다.
 설정에서 「근무표 공유」를 켠 경우에만 근무표 사본이 개발자의 서버에 올라가고, 끄면 지워집니다.
@@ -26,7 +26,7 @@
 <table>
 <tr><th>항목</th><th>어디에</th></tr>
 <tr><td>근무 종류(이름·약자·색·시각), 날짜별 근무표, 날짜 메모, 근무 알람 설정, 급여 계산 설정(시급·수당), 수면 기본 시각, 근무표 공유 설정, 추가한 친구 목록(공유 코드·이름)</td><td>기기의 앱 전용 저장 공간, 그리고 사용자 본인의 iCloud(같은 Apple ID 기기 사이 백업·복원). iCloud 데이터는 Apple 이 보관하며 개발자는 볼 수 없습니다.</td></tr>
-<tr><td>내려받은 친구 근무표 사본, 광고 제거 구매 여부, 광고 노출 순서, 아이폰 캘린더 연동을 켰는지</td><td>이 기기에만</td></tr>
+<tr><td>내려받은 친구 근무표 사본, 프리미엄 구독 여부, 광고 제거 구매 여부, 1.6 이전부터 쓰던 기기인지(통계·공유 무료 여부), 광고 노출 순서, 아이폰 캘린더 연동을 켰는지</td><td>이 기기에만</td></tr>
 <tr><td>위젯·애플워치에 보여줄 근무·잠 계획 요약</td><td>기기 안, 그리고 짝지은 애플워치로만 전달</td></tr>
 </table>
 <p><strong>앱을 삭제하면 기기의 기록은 함께 삭제됩니다.</strong> 같은 Apple ID 로 다시 설치하면 iCloud 에서 복원됩니다.
@@ -73,13 +73,21 @@
 <p>이번 달 근무표 이미지는 기기에서 만들어 iOS 공유 화면으로 넘깁니다. 개발자 서버로 보내지 않습니다.
 공유 화면에서 「이미지 저장」을 고르면 iOS 가 사진 추가 권한을 묻습니다. 앱은 사진 보관함을 읽지 않습니다.</p>
 
+<h2>프리미엄 구독</h2>
+<p>교대노트 프리미엄은 광고 제거, 월별 근무 통계, 일정 공유(링크·이미지)를 여는 자동 갱신 구독(월간·연간)입니다.
+결제는 Apple 이 App Store 에서 처리하며, 개발자는 카드 번호 등 결제 정보나 Apple ID 를 받지 않습니다.
+앱은 구독 중인 상품이 무엇인지만 Apple 에서 확인해 기기에 저장하고, 서버로 보내지 않습니다.
+구독 중에는 광고 SDK 를 시작하지 않으며 광고 동의 양식과 「추적 허용」도 묻지 않습니다.
+1.6 이전부터 교대노트를 쓰던 기기는 1.6 을 처음 열 때 그 기기의 기존 기록으로 판단해 통계와 공유를 계속 무료로 열어 두며, 이 판단 결과도 기기에만 저장합니다.
+가격·자동 갱신·해지 방법은 <a href="support.html#premium">지원 페이지</a>에 있습니다.</p>
+
 <h2>광고 제거 구매</h2>
 <p>광고 제거는 한 번 사면 계속 쓰는 구매(비소모성)입니다. 결제는 Apple 이 App Store 에서 처리하며, 개발자는 카드 번호 등 결제 정보를 받지 않습니다.
 구매 여부는 기기에 저장되고, 새 기기에서는 「구매 복원」으로 Apple 에서 다시 확인합니다.
 광고 제거를 구매하면 광고가 사라지고, 다음 실행부터는 광고 SDK 를 시작하지 않으며 광고 동의 양식과 「추적 허용」도 묻지 않습니다.</p>
 
 <h2>광고</h2>
-<p>광고 제거를 구매하지 않은 경우, 이 앱은 <strong>Google AdMob 광고</strong>로 운영됩니다. 광고 SDK 는 광고를 보여주기 위해
+<p>프리미엄을 구독하거나 광고 제거를 구매하지 않은 경우, 이 앱은 <strong>Google AdMob 광고</strong>로 운영됩니다. 광고 SDK 는 광고를 보여주기 위해
 기기 정보(모델·OS 버전·언어), 앱 이름, 대략적인 위치(IP 기반), 광고 상호작용 정보를 Google 에 전송합니다.</p>
 <p>유럽경제지역(EEA)·영국 등 동의가 필요한 지역에서는 광고를 요청하기 전에 Google 의 동의 양식(User Messaging Platform)을 먼저 보여 줍니다.
 고른 내용은 앱의 설정 › 광고 개인정보 설정에서 언제든 바꿀 수 있습니다.</p>
@@ -105,14 +113,15 @@
 <h2>변경</h2>
 <p>이 방침이 바뀌면 이 문서의 최종 수정일을 갱신합니다. 수집 항목이 늘어나는 변경은 앱 업데이트 시 안내합니다.
 2026년 11월 29일: 1.4 의 근무표 공유·아이폰 캘린더·근무 알람·이미지 공유·광고 제거 구매·광고 동의 양식에 관한 내용을 더하고, iCloud 백업을 밝혔습니다.
-2026년 12월 2일: 안드로이드(Google Play) 판 문단을 더했습니다.</p>
+2026년 12월 2일: 안드로이드(Google Play) 판 문단을 더했습니다.
+2026년 12월 14일: 1.6 의 프리미엄 구독(자동 갱신)에 관한 내용을 더했습니다.</p>
 
 <h2>문의</h2>
 <p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
 
 <h2 id="en" lang="en">Privacy Policy (English)</h2>
 <div lang="en">
-<p class="lede">Shift Note (GyodaeNote) · Last updated December 2, 2026</p>
+<p class="lede">Shift Note (GyodaeNote) · Last updated December 14, 2026</p>
 
 <p><strong>Your shift records are stored on your device and in your own iCloud.</strong> There is no account and no login.
 Only if you turn on Schedule Sharing in Settings is a copy of your schedule uploaded to the developer's server, and turning it off deletes it.</p>
@@ -128,7 +137,7 @@ Only if you turn on Schedule Sharing in Settings is a copy of your schedule uplo
 <table>
 <tr><th>Data</th><th>Where</th></tr>
 <tr><td>Shift types (name, abbreviation, color, times), your schedule, day notes, shift alarm settings, pay settings (hourly wage, allowances), default sleep times, sharing settings, the list of friends you added (share code and name)</td><td>The app's private storage on your device, and your own iCloud (backup and restore across devices with the same Apple ID). iCloud data is held by Apple; the developer cannot see it.</td></tr>
-<tr><td>Downloaded copies of friends' schedules, whether you bought Remove Ads, ad display order, whether iPhone Calendar sync is on</td><td>This device only</td></tr>
+<tr><td>Downloaded copies of friends' schedules, whether you subscribe to Premium, whether you bought Remove Ads, whether the device was in use before version 1.6 (free statistics and sharing), ad display order, whether iPhone Calendar sync is on</td><td>This device only</td></tr>
 <tr><td>The shift and sleep summary shown in widgets and on Apple Watch</td><td>On the device, and sent only to your paired Apple Watch</td></tr>
 </table>
 <p><strong>Deleting the app deletes the records on that device.</strong> Reinstalling with the same Apple ID restores them from iCloud.
@@ -175,13 +184,21 @@ Their content (shift name and start time) is created on the device. No push serv
 <p>The month image is created on your device and handed to the iOS share sheet. It is not sent to the developer's server.
 If you choose "Save Image", iOS asks for permission to add it to Photos. The app never reads your photo library.</p>
 
+<h3>Premium subscription</h3>
+<p>Shift Note Premium is an auto-renewable subscription (monthly or yearly) that removes ads and unlocks monthly shift statistics and schedule sharing (link and image).
+Payment is processed by Apple through the App Store; the developer never receives your card or other payment details or your Apple ID.
+The app only checks with Apple which subscription is active and stores that on your device; it is not sent to the developer's server.
+While you are subscribed, the app does not start the ads SDK or show the ad consent form or the tracking request.
+On devices that used Shift Note before version 1.6, the app decides once, when 1.6 first opens, from the records already on that device, to keep statistics and sharing free; that decision is also stored only on the device.
+Prices, auto-renewal and how to cancel are on the <a href="support.html#premium">support page</a>.</p>
+
 <h3>Remove Ads purchase</h3>
 <p>Remove Ads is a one-time, non-consumable purchase. Payment is processed by Apple through the App Store; the developer never receives your card or other payment details.
 Whether you bought it is stored on your device, and Restore Purchases checks it with Apple on a new device.
 After you buy it, ads disappear, and from the next launch the app no longer starts the ads SDK or shows the ad consent form or the tracking request.</p>
 
 <h3>Ads</h3>
-<p>Unless you buy Remove Ads, the app is supported by <strong>Google AdMob</strong>. To show ads, the ads SDK sends Google device information
+<p>Unless you subscribe to Premium or buy Remove Ads, the app is supported by <strong>Google AdMob</strong>. To show ads, the ads SDK sends Google device information
 (model, OS version, language), the app name, approximate location (based on IP address) and ad interaction data.</p>
 <p>In regions that require consent, such as the European Economic Area and the UK, Google's consent form (User Messaging Platform) is shown before any ad is requested.
 You can change your choices at any time in the app's Settings › Ad privacy choices.</p>
@@ -206,7 +223,8 @@ On Android the device's advertising ID is used instead of Apple's App Tracking T
 <h3>Changes</h3>
 <p>When this policy changes, we update the date at the top. Changes that add new kinds of collected data are announced in an app update.
 November 29, 2026: added Schedule Sharing, iPhone Calendar, shift alarms, image sharing, the Remove Ads purchase and the ad consent form from version 1.4, and described iCloud backup.
-December 2, 2026: added the Android (Google Play) section.</p>
+December 2, 2026: added the Android (Google Play) section.
+December 14, 2026: added the Premium subscription (auto-renewable) from version 1.6.</p>
 
 <h3>Contact</h3>
 <p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
