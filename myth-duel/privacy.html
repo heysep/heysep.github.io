@@ -38,6 +38,10 @@
   <li><strong>IP 주소</strong>: 짧은 시간에 요청이 몰리는 것을 막기 위해 서버 메모리에서만 잠시 씁니다. 접속 기록(로그)으로 남기지 않습니다.</li>
 </ul>
 
+<h3>익명 대전 결과</h3>
+<p>게임 밸런스를 조정하기 위해, 판이 끝날 때마다 익명의 대전 결과(영웅·장비·승패·대전 시간·앱 버전)를 운영자 서버로 보냅니다.
+이 기록에는 무작위 식별자(rankId)·닉네임이 들어가지 않아 이용자와 연결되지 않습니다.</p>
+
 <p>게임에는 이용 통계·오류 보고 도구(애널리틱스, 크래시 리포트)가 들어 있지 않습니다.</p>
 
 <h2>2. 처리 위탁과 국외 이전</h2>
@@ -103,6 +107,7 @@ Google의 방침을 따릅니다. 운영자는 위 목적 밖으로 정보를 �
   <li><strong>Stored only on your device:</strong> game progress (heroes, gear, chests, currency, settings) and purchase transaction IDs. A random ID (rankId) and a secret created by the app on first launch. This ID is not a hardware ID or advertising ID.</li>
   <li><strong>Stored on our server when you use online features:</strong> the random ID and a hash of its secret (to prove a leaderboard entry is yours); your nickname (chosen by you, or an automatic "hero#1234" name) and when it was last updated; per-hero and overall ranking scores; invite codes and which codes were redeemed. Purpose: global leaderboards, friend-invite rewards and abuse prevention. Kept until you delete them; when the server is full, records idle for 90 days or more may be removed first.</li>
   <li><strong>Used briefly, never stored:</strong> during a 1:1 match, your hero, level, skills, gear, nickname, trophies and inputs pass through the server to your opponent. They are held in memory only and dropped when the match ends (15 minutes at most). Your IP address is used in memory for rate limiting and is not written to logs.</li>
+  <li><strong>Anonymous match results:</strong> to adjust game balance, the app sends the result of each finished match (heroes, gear, outcome, match length, app version) to our server. These records do not include your random ID (rankId) or nickname, so they are not tied to you.</li>
   <li>The game contains no analytics or crash-reporting SDK.</li>
 </ul>
 
