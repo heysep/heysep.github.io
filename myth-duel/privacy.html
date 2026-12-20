@@ -10,7 +10,7 @@
 <main>
 
 <h1>개인정보처리방침</h1>
-<p class="lede">Myth Duel · 시행일 2026년 12월 18일 · <a href="#en">English</a></p>
+<p class="lede">Myth Duel · 시행일 2026년 12월 26일 · <a href="#en">English</a></p>
 
 <p>heysep studio(이하 「운영자」)는 Myth Duel(이하 「게임」)을 이용하는 분의 개인정보를
 「개인정보 보호법」 등 관련 법령에 따라 처리합니다. 게임은 회원가입과 로그인이 없으며,
@@ -20,7 +20,7 @@
 
 <h3>기기 안에만 저장되는 정보</h3>
 <ul>
-  <li>게임 진행 기록(영웅·장비·유물함·재화·설정), 결제 거래 번호. 운영자 서버로 보내지 않습니다.</li>
+  <li>게임 진행 기록(영웅·장비·유물함·재화·설정). 백업 코드를 직접 만들 때만 그 사본이 서버에 저장됩니다(아래 표).</li>
   <li>앱이 처음 실행될 때 만드는 무작위 식별자(rankId)와 그 비밀 값. 기기 고유 번호나 광고 식별자가 아니라, 앱이 임의로 만든 값입니다.</li>
 </ul>
 
@@ -29,20 +29,31 @@
 <tr><th>항목</th><th>목적</th><th>보유 기간</th></tr>
 <tr><td>무작위 식별자(rankId), 비밀 값의 해시(원문은 저장하지 않음)</td><td>리더보드 기록이 본인 것인지 확인</td><td rowspan="3" style="white-space:normal;text-align:left">이용자가 삭제할 때까지. 단, 서버 용량이 찬 경우 90일 이상 접속하지 않은 기록은 먼저 삭제될 수 있음</td></tr>
 <tr><td>닉네임(직접 정하거나 자동으로 붙는 「hero#1234」 형식), 마지막 갱신 시각</td><td>글로벌 리더보드 표시</td></tr>
-<tr><td>영웅별·종합 랭킹 점수, 초대 코드, 초대 코드 사용 기록</td><td>리더보드, 친구 초대 보상, 부정 사용 방지</td></tr>
+<tr><td>영웅별·종합 랭킹 점수(온라인 대전 결과로 서버가 계산), 초대 코드, 초대 코드 사용 기록, 초대 코드를 등록한 네트워크의 짧은 해시(IP 주소 원문은 저장하지 않음)</td><td>리더보드, 친구 초대 보상, 부정 사용 방지(자기 기기에서 자기 코드를 쓰는 것을 막기)</td></tr>
+<tr><td>백업 코드를 만들 때: 게임 진행 기록 사본(닉네임·영웅·장비·재화·설정·결제 거래 번호), 백업 코드의 해시, 만든 시각</td><td>기기를 바꾸거나 앱을 다시 설치했을 때 진행 상황 복원</td><td style="white-space:normal;text-align:left">데이터 초기화를 하거나 새 백업 코드를 만들 때까지(새 코드를 만들면 이전 코드는 끝남)</td></tr>
+<tr><td>구매 기록: 무작위 식별자(rankId), 스토어 거래 번호, 상품, 구매 시각, 스토어 종류, 환불 여부</td><td>영수증 확인, 한정 상품 중복 구매 방지, 환불 처리, 복원할 수 있는 재화 한도 계산</td><td style="white-space:normal;text-align:left">환불·분쟁 처리를 위해 데이터 초기화 뒤에도 보관(이름·연락처·결제 수단 정보는 없음)</td></tr>
 </table></div>
 
 <h3>저장하지 않고 잠시 쓰는 정보</h3>
 <ul>
   <li><strong>1:1 대전</strong>: 대전 중에는 영웅·레벨·스킬·장비·닉네임·트로피와 조작 정보가 서버를 거쳐 상대에게 전달됩니다. 서버는 이를 메모리에서만 다루고 대전이 끝나면(최대 15분) 버립니다.</li>
-  <li><strong>IP 주소</strong>: 짧은 시간에 요청이 몰리는 것을 막기 위해 서버 메모리에서만 잠시 씁니다. 접속 기록(로그)으로 남기지 않습니다.</li>
+  <li><strong>IP 주소</strong>: 짧은 시간에 요청이 몰리는 것을 막기 위해 서버 메모리에서만 잠시 씁니다. 접속 기록(로그)으로 남기지 않습니다. 초대 코드에는 위 표처럼 IP 주소 대신 짧은 해시만 함께 저장합니다.</li>
 </ul>
 
 <h3>익명 대전 결과</h3>
 <p>게임 밸런스를 조정하기 위해, 판이 끝날 때마다 익명의 대전 결과(영웅·장비·승패·대전 시간·앱 버전)를 운영자 서버로 보냅니다.
 이 기록에는 무작위 식별자(rankId)·닉네임이 들어가지 않아 이용자와 연결되지 않습니다.</p>
 
-<p>게임에는 이용 통계·오류 보고 도구(애널리틱스, 크래시 리포트)가 들어 있지 않습니다.</p>
+<h3>익명 이용 기록</h3>
+<p>처음 실행한 뒤 다음 날, 일주일 뒤에도 게임을 여는지와 튜토리얼에서 어디쯤 그만두는지 알아보기 위해, 몇 가지 익명 이용 기록(첫 실행, 실행, 튜토리얼 단계, 첫 판의 승패, 결과 화면에서 누른 버튼, 설치 후 지난 날짜 수, 앱 버전, iOS/Android)을 운영자 서버로 보냅니다.
+기록에는 앱이 처음 실행될 때 만든 무작위 설치 번호가 붙습니다. 이 번호는 리더보드용 무작위 식별자(rankId)와 다른 값이라 닉네임·순위와 연결되지 않고, 닉네임·IP 주소·기기 식별자는 들어가지 않습니다.
+설정에서 초기화하거나 계정을 삭제하면 새 번호를 씁니다. 서버에서 180일이 지나면 자동으로 삭제합니다.</p>
+
+<h3>익명 오류 정보</h3>
+<p>게임에서 예기치 않은 오류가 나면, 원인을 찾아 고치기 위해 익명의 오류 정보(오류 내용과 코드 안의 발생 위치, 앱 버전, 기기 모델, 운영체제 버전)를 운영자 서버로 보냅니다.
+무작위 식별자(rankId)·닉네임·IP 주소는 들어가지 않아 이용자와 연결되지 않습니다. 같은 오류는 묶어서 보내고 하루에 보내는 횟수를 제한하며, 서버에서 90일이 지나면 자동으로 삭제합니다.</p>
+
+<p>게임에는 외부 이용 통계·오류 보고 도구(애널리틱스, 크래시 리포트 SDK)가 들어 있지 않습니다.</p>
 
 <h2>2. 처리 위탁과 국외 이전</h2>
 <div class="table-wrap"><table>
@@ -73,7 +84,7 @@ Google의 방침을 따릅니다. 운영자는 위 목적 밖으로 정보를 �
 
 <h2>4. 파기</h2>
 <ul>
-  <li><strong>게임 안에서 바로 삭제</strong>: 설정 → 데이터 초기화 → 「초기화」를 누르면 서버의 닉네임·랭킹 기록·초대 기록이 바로 삭제되고, 기기의 게임 데이터와 백업 파일도 함께 지워집니다. 구매한 재화도 함께 지워지며 되돌릴 수 없습니다.</li>
+  <li><strong>게임 안에서 바로 삭제</strong>: 설정 → 데이터 초기화 → 「초기화」를 누르면 서버의 닉네임·랭킹 기록·초대 기록·백업 사본이 바로 삭제되고, 기기의 게임 데이터와 백업 파일도 함께 지워집니다. 구매한 재화도 함께 지워지며 되돌릴 수 없습니다.</li>
   <li><strong>앱을 이미 지운 경우</strong>: 기기 데이터는 앱 삭제와 함께 지워집니다. 서버에 남은 닉네임·랭킹 기록은 아래 이메일로 닉네임을 알려 주시면 확인 후 삭제합니다.</li>
   <li>서비스를 끝내면 서버의 모든 기록을 지체 없이 삭제합니다. 전자 파일은 복구할 수 없는 방법으로 지웁니다.</li>
 </ul>
@@ -98,17 +109,21 @@ Google의 방침을 따릅니다. 운영자는 위 목적 밖으로 정보를 �
 
 <section class="en" id="en" lang="en">
 <h2>Privacy Policy (English)</h2>
-<p class="lede">Myth Duel · Effective December 18, 2026</p>
+<p class="lede">Myth Duel · Effective December 26, 2026</p>
 
 <p>heysep studio ("we") runs Myth Duel (the "game"). The game has no sign-up or login and never asks for your name, phone number, email or location.</p>
 
 <h3>1. What we process and why</h3>
 <ul>
-  <li><strong>Stored only on your device:</strong> game progress (heroes, gear, chests, currency, settings) and purchase transaction IDs. A random ID (rankId) and a secret created by the app on first launch. This ID is not a hardware ID or advertising ID.</li>
-  <li><strong>Stored on our server when you use online features:</strong> the random ID and a hash of its secret (to prove a leaderboard entry is yours); your nickname (chosen by you, or an automatic "hero#1234" name) and when it was last updated; per-hero and overall ranking scores; invite codes and which codes were redeemed. Purpose: global leaderboards, friend-invite rewards and abuse prevention. Kept until you delete them; when the server is full, records idle for 90 days or more may be removed first.</li>
-  <li><strong>Used briefly, never stored:</strong> during a 1:1 match, your hero, level, skills, gear, nickname, trophies and inputs pass through the server to your opponent. They are held in memory only and dropped when the match ends (15 minutes at most). Your IP address is used in memory for rate limiting and is not written to logs.</li>
+  <li><strong>Stored on your device:</strong> game progress (heroes, gear, chests, currency, settings) and purchase transaction IDs; a copy goes to our server only when you create a backup code (below). A random ID (rankId) and a secret created by the app on first launch. This ID is not a hardware ID or advertising ID.</li>
+  <li><strong>Stored on our server when you use online features:</strong> the random ID and a hash of its secret (to prove a leaderboard entry is yours); your nickname (chosen by you, or an automatic "hero#1234" name) and when it was last updated; per-hero and overall ranking scores (calculated by the server from online match results); invite codes and which codes were redeemed, and a short hash (not the IP address itself) of the network each invite code was registered from. Purpose: global leaderboards, friend-invite rewards and abuse prevention. Kept until you delete them; when the server is full, records idle for 90 days or more may be removed first.</li>
+  <li><strong>Backup code (only when you create one):</strong> a copy of your game progress (nickname, heroes, gear, currency, settings, purchase transaction IDs), a hash of the backup code and when it was made. Purpose: restoring your progress on a new device or after reinstalling. Kept until you reset your data or create a new code (a new code ends the old one).</li>
+  <li><strong>Purchase records:</strong> the random ID (rankId), store transaction ID, product, purchase time, store and refund status. Purpose: receipt checks, preventing repeat purchases of limited packages, handling refunds and limiting how much currency a backup can restore. Kept after a data reset for refund and dispute handling; they contain no name, contact or payment details.</li>
+  <li><strong>Used briefly, never stored:</strong> during a 1:1 match, your hero, level, skills, gear, nickname, trophies and inputs pass through the server to your opponent. They are held in memory only and dropped when the match ends (15 minutes at most). Your IP address is used in memory for rate limiting and is not written to logs; invite codes keep only the short network hash described above.</li>
   <li><strong>Anonymous match results:</strong> to adjust game balance, the app sends the result of each finished match (heroes, gear, outcome, match length, app version) to our server. These records do not include your random ID (rankId) or nickname, so they are not tied to you.</li>
-  <li>The game contains no analytics or crash-reporting SDK.</li>
+  <li><strong>Anonymous usage events:</strong> to see whether players come back the next day and the next week, and where they stop in the tutorial, the app sends a few anonymous events (first launch, launch, tutorial step, the outcome of the first match, the button pressed on the result screen, days since install, app version, iOS/Android) to our server. They carry a random install number created on first launch. It is not your leaderboard random ID (rankId), so it is not linked to your nickname or rank, and the events contain no nickname, IP address or device identifier. A reset in settings or account deletion starts a new number. The server deletes these records automatically after 180 days.</li>
+  <li><strong>Anonymous error reports:</strong> when the game hits an unexpected error, the app sends anonymous error information (the error message and where in the code it happened, app version, device model and OS version) to our server so we can fix it. It does not include your random ID (rankId), nickname or IP address, so it is not tied to you. Repeated errors are grouped, reports per day are capped, and the server deletes them automatically after 90 days.</li>
+  <li>The game contains no third-party analytics or crash-reporting SDK.</li>
 </ul>
 
 <h3>2. Service providers and international transfer</h3>
@@ -129,7 +144,7 @@ Google의 방침을 따릅니다. 운영자는 위 목적 밖으로 정보를 �
 
 <h3>4. Deletion</h3>
 <ul>
-  <li>In the game, Settings → Reset Data deletes your nickname, ranking records and invite records from the server immediately, along with the game data and backup files on your device. Purchased currency is deleted too, and this cannot be undone.</li>
+  <li>In the game, Settings → Reset Data deletes your nickname, ranking records, invite records and backup copy from the server immediately, along with the game data and backup files on your device. Purchased currency is deleted too, and this cannot be undone.</li>
   <li>If you have already deleted the app, email us your nickname and we will delete the server records.</li>
   <li>If the service ends, all server records are deleted without delay.</li>
 </ul>
