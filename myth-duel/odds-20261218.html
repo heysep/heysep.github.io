@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확률 정보 — Myth Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<h1>확률형 아이템 확률 정보</h1>
+<p class="lede">Myth Duel · 시행일 2026년 12월 18일 · <a href="#en">English</a></p>
+
+<p>「게임산업진흥에 관한 법률」에 따라 Myth Duel의 확률형 아이템(유물함, 일일 상점의 무작위 상품)의 종류와 확률을 공개합니다.</p>
+<ul>
+  <li>모든 확률은 <strong>모든 이용자에게 똑같이</strong> 적용됩니다. 결제 금액, 결제 여부, 플레이 시간에 따라 바뀌지 않습니다. 아래에 적은 조건(최고 아레나, 가진 장비 수, 소원 장비, 천장 횟수)만 결과에 영향을 줍니다.</li>
+  <li>확률은 게임 코드에 들어 있는 값 그대로입니다. 확률이나 구성이 바뀌면 바뀌는 날에 맞춰 이 페이지를 고치고 시행일을 새로 적습니다.</li>
+  <li>유물함의 내용물은 유물함을 <strong>얻는 순간</strong> 정해지고, 여는 시간이나 여는 방법(기다리기·광고·신화석)에 따라 바뀌지 않습니다.</li>
+  <li>확률은 소수점 둘째 자리까지 적었습니다.</li>
+</ul>
+
+<p>목차</p>
+<ol class="toc">
+  <li><a href="#chests">유물함별 구성</a></li>
+  <li><a href="#epic">에픽·신화 카드 확률</a></li>
+  <li><a href="#arena">아레나에 따른 정수·노말 카드 수</a></li>
+  <li><a href="#items">어떤 장비가 나오나(장비별 확률)</a></li>
+  <li><a href="#pity">천장(확정 보상)</a></li>
+  <li><a href="#mythic">첫 신화 선택과 중복 신화</a></li>
+  <li><a href="#win">승리 유물함 순서</a></li>
+  <li><a href="#shop">일일 상점의 무작위 상품</a></li>
+</ol>
+
+<h2 id="chests">1. 유물함별 구성</h2>
+<p>아래 표는 최고 아레나 1(영웅의 초원 I) 기준입니다. 정수와 노말 카드 수는 아레나가 오를수록 늘어납니다(<a href="#arena">3항</a>).
+「추가 에픽」은 적힌 확률로 에픽 카드 1장을 더 넣는 판정을 적힌 횟수만큼 따로 합니다. 유물함에서 신화석은 나오지 않습니다.</p>
+<div class="table-wrap"><table><tr><th>유물함</th><th>얻는 곳</th><th>여는 시간</th><th>정수</th><th>노말 카드</th><th>에픽 확정</th><th>추가 에픽</th><th>신화</th><th>스킬 카드</th></tr><tr><td>일반 유물함</td><td>승리</td><td> 15분</td><td>40</td><td>2</td><td>0</td><td>5% × 1회</td><td>0%</td><td>1</td></tr><tr><td>정교한 유물함</td><td>승리</td><td> 30분</td><td>80</td><td>4</td><td>0</td><td>25% × 1회</td><td>0%</td><td>2</td></tr><tr><td>장인 유물함</td><td>승리(최고 아레나 2 이상) · 상점</td><td>1시간</td><td>140</td><td>6</td><td>1</td><td>30% × 1회</td><td>1%</td><td>4</td></tr><tr><td>희귀 유물함</td><td>승리(최고 아레나 4 이상) · 상점</td><td>2시간</td><td>240</td><td>8</td><td>2</td><td>50% × 1회</td><td>8%</td><td>8</td></tr><tr><td>신비 유물함</td><td>승리(최고 아레나 6 이상) · 상점</td><td>4시간</td><td>400</td><td>12</td><td>4</td><td>50% × 2회</td><td>30%</td><td>16</td></tr><tr><td>전설 유물함</td><td>상점 전용</td><td>즉시</td><td>800</td><td>18</td><td>6</td><td>100% × 2회</td><td>100%</td><td>40</td></tr></table></div>
+
+<h3>상점에서 사는 유물함</h3>
+<p>신화석으로 사는 유물함은 사자마자 열리고, 승리로 얻는 같은 이름의 유물함과 구성·확률이 같습니다.</p>
+<div class="table-wrap"><table><tr><th>유물함</th><th>가격(신화석)</th><th>하루 한도</th></tr><tr><td>장인 유물함</td><td>3</td><td>없음</td></tr><tr><td>희귀 유물함</td><td>5</td><td>없음</td></tr><tr><td>신비 유물함</td><td>10</td><td>3</td></tr><tr><td>전설 유물함</td><td>20</td><td>1</td></tr></table></div>
+
+<p>유료 패키지의 유물함(스타터 패키지의 신비 유물함, 아레나 승급 패키지의 신비 또는 전설 유물함)은 산 즉시 위 표와 같은 확률로 열립니다.</p>
+
+<h2 id="epic">2. 에픽·신화 카드 확률</h2>
+<p>에픽 확정 장수와 추가 에픽 판정을 합친 결과입니다(<a href="#pity">천장</a>으로 더해지는 1장은 빼고 계산).</p>
+<div class="table-wrap"><table><tr><th>유물함</th><th>에픽 카드 장수(확률)</th><th>신화 카드 1장</th></tr><tr><td>일반 유물함</td><td>0장: 95% · 1장: 5%</td><td>0%</td></tr><tr><td>정교한 유물함</td><td>0장: 75% · 1장: 25%</td><td>0%</td></tr><tr><td>장인 유물함</td><td>1장: 70% · 2장: 30%</td><td>1%</td></tr><tr><td>희귀 유물함</td><td>2장: 50% · 3장: 50%</td><td>8%</td></tr><tr><td>신비 유물함</td><td>4장: 25% · 5장: 50% · 6장: 25%</td><td>30%</td></tr><tr><td>전설 유물함</td><td>8장: 100%</td><td>100%</td></tr></table></div>
+
+
+<h2 id="arena">3. 아레나에 따른 정수·노말 카드 수</h2>
+<p>정수와 노말 카드 수에는 지금까지 도달한 최고 아레나에 따라 배율이 붙습니다. 최고 아레나가 n번째일 때 배율은 1 + 0.05 × (n − 1)이고, 결과는 반올림합니다.
+에픽 카드, 신화 카드, 스킬 카드 수와 모든 확률은 아레나와 관계없이 같습니다.</p>
+<div class="table-wrap"><table><caption>칸 안의 값: 정수 / 노말 카드 장수</caption><tr><th>최고 아레나</th><th>배율</th><th>일반</th><th>정교한</th><th>장인</th><th>희귀</th><th>신비</th><th>전설</th></tr><tr><td>1. 영웅의 초원 I</td><td>×1.00</td><td>40 / 2</td><td>80 / 4</td><td>140 / 6</td><td>240 / 8</td><td>400 / 12</td><td>800 / 18</td></tr><tr><td>2. 영웅의 초원 II</td><td>×1.05</td><td>42 / 2</td><td>84 / 4</td><td>147 / 6</td><td>252 / 8</td><td>420 / 13</td><td>840 / 19</td></tr><tr><td>3. 고대의 숲 I</td><td>×1.10</td><td>44 / 2</td><td>88 / 4</td><td>154 / 7</td><td>264 / 9</td><td>440 / 13</td><td>880 / 20</td></tr><tr><td>4. 고대의 숲 II</td><td>×1.15</td><td>46 / 2</td><td>92 / 5</td><td>161 / 7</td><td>276 / 9</td><td>460 / 14</td><td>920 / 21</td></tr><tr><td>5. 요정의 성역</td><td>×1.20</td><td>48 / 2</td><td>96 / 5</td><td>168 / 7</td><td>288 / 10</td><td>480 / 14</td><td>960 / 22</td></tr><tr><td>6. 태양의 신전 I</td><td>×1.25</td><td>50 / 3</td><td>100 / 5</td><td>175 / 8</td><td>300 / 10</td><td>500 / 15</td><td>1000 / 23</td></tr><tr><td>7. 태양의 신전 II</td><td>×1.30</td><td>52 / 3</td><td>104 / 5</td><td>182 / 8</td><td>312 / 10</td><td>520 / 16</td><td>1040 / 23</td></tr><tr><td>8. 천둥의 성채 I</td><td>×1.35</td><td>54 / 3</td><td>108 / 5</td><td>189 / 8</td><td>324 / 11</td><td>540 / 16</td><td>1080 / 24</td></tr><tr><td>9. 천둥의 성채 II</td><td>×1.40</td><td>56 / 3</td><td>112 / 6</td><td>196 / 8</td><td>336 / 11</td><td>560 / 17</td><td>1120 / 25</td></tr><tr><td>10. 황금 올림포스</td><td>×1.45</td><td>58 / 3</td><td>116 / 6</td><td>203 / 9</td><td>348 / 12</td><td>580 / 17</td><td>1160 / 26</td></tr><tr><td>11. 얼어붙은 협곡 I</td><td>×1.50</td><td>60 / 3</td><td>120 / 6</td><td>210 / 9</td><td>360 / 12</td><td>600 / 18</td><td>1200 / 27</td></tr><tr><td>12. 얼어붙은 협곡 II</td><td>×1.55</td><td>62 / 3</td><td>124 / 6</td><td>217 / 9</td><td>372 / 12</td><td>620 / 19</td><td>1240 / 28</td></tr><tr><td>13. 망자의 왕국 I</td><td>×1.60</td><td>64 / 3</td><td>128 / 6</td><td>224 / 10</td><td>384 / 13</td><td>640 / 19</td><td>1280 / 29</td></tr><tr><td>14. 망자의 왕국 II</td><td>×1.65</td><td>66 / 3</td><td>132 / 7</td><td>231 / 10</td><td>396 / 13</td><td>660 / 20</td><td>1320 / 30</td></tr><tr><td>15. 만년설 니플헤임</td><td>×1.70</td><td>68 / 3</td><td>136 / 7</td><td>238 / 10</td><td>408 / 14</td><td>680 / 20</td><td>1360 / 31</td></tr><tr><td>16. 용의 분화구 I</td><td>×1.75</td><td>70 / 4</td><td>140 / 7</td><td>245 / 11</td><td>420 / 14</td><td>700 / 21</td><td>1400 / 32</td></tr><tr><td>17. 용의 분화구 II</td><td>×1.80</td><td>72 / 4</td><td>144 / 7</td><td>252 / 11</td><td>432 / 14</td><td>720 / 22</td><td>1440 / 32</td></tr><tr><td>18. 시간의 사원</td><td>×1.85</td><td>74 / 4</td><td>148 / 7</td><td>259 / 11</td><td>444 / 15</td><td>740 / 22</td><td>1480 / 33</td></tr><tr><td>19. 별들의 경계</td><td>×1.90</td><td>76 / 4</td><td>152 / 8</td><td>266 / 11</td><td>456 / 15</td><td>760 / 23</td><td>1520 / 34</td></tr><tr><td>20. 신들의 정상</td><td>×1.95</td><td>78 / 4</td><td>156 / 8</td><td>273 / 12</td><td>468 / 16</td><td>780 / 23</td><td>1560 / 35</td></tr></table></div>
+
+
+<h2 id="items">4. 어떤 장비가 나오나(장비별 확률)</h2>
+<p>장비는 무기·투구·갑옷·장갑·신발·장신구 6부위에 부위마다 6종, 모두 36종입니다. 최고 아레나에 따라 나올 수 있는 장비(후보)가 늘어납니다.</p>
+<div class="table-wrap"><table><tr><th>최고 아레나</th><th>부위별 장비 수</th><th>전체 후보</th><th>가중치가 모두 같을 때 1종 확률</th></tr><tr><td>1</td><td>1</td><td>6</td><td>16.67%</td></tr><tr><td>2</td><td>2</td><td>12</td><td>8.33%</td></tr><tr><td>3</td><td>3</td><td>18</td><td>5.56%</td></tr><tr><td>4</td><td>4</td><td>24</td><td>4.17%</td></tr><tr><td>5</td><td>5</td><td>30</td><td>3.33%</td></tr><tr><td>6–20</td><td>6</td><td>36</td><td>2.78%</td></tr></table></div>
+
+<h3>가중치</h3>
+<ul>
+  <li>기본 가중치는 모든 후보가 1로 같습니다.</li>
+  <li>가진 장비가 12종 미만인 동안에는 아직 없는 장비의 가중치가 ×2입니다.</li>
+  <li>최고 아레나 7(태양의 신전 II)부터 소원 장비 1종을 정할 수 있고, 소원 장비는 가중치가 항상 ×3입니다(가진 장비가 12종 미만이고 소원 장비를 아직 갖고 있지 않으면 ×2와 겹쳐 ×6).</li>
+  <li>어떤 장비가 뽑힐 확률 = 그 장비의 가중치 ÷ 모든 후보의 가중치 합.</li>
+</ul>
+<p>예시</p>
+<ul>
+  <li>후보 36종, 가중치가 모두 1: 장비마다 2.78%</li>
+  <li>후보 36종, 가진 장비 12종 이상, 소원 장비 1종: 소원 장비 7.89%(3/38), 나머지 각 2.63%(1/38)</li>
+  <li>후보 12종, 그중 6종을 가짐: 없는 6종 각 11.11%(2/18), 가진 6종 각 5.56%(1/18)</li>
+</ul>
+<h3>카드가 장비에 나뉘는 방식</h3>
+<ul>
+  <li><strong>노말 카드</strong>: 먼저 몇 종으로 나눌지 1종·2종·3종 중 하나를 각 1/3 확률로 정합니다. 그 수만큼 장비를 위 가중치로 겹치지 않게 고른 뒤, 노말 카드 한 장마다 고른 장비 중 하나에 같은 확률로 넣습니다.</li>
+  <li><strong>에픽 카드</strong>: 한 장마다 위 가중치로 따로 뽑습니다. 같은 장비가 여러 번 나올 수 있습니다.</li>
+  <li><strong>신화 카드</strong>: 위 가중치로 뽑습니다. 단, 첫 신화는 직접 고릅니다(<a href="#mythic">6항</a>).</li>
+</ul>
+
+<h2 id="pity">5. 천장(확정 보상)</h2>
+<ul>
+  <li><strong>에픽 천장</strong>: 에픽 카드가 하나도 없는 유물함을 5개 연속으로 열면, 다음 유물함에 에픽 카드 1장이 더 들어갑니다. 얻는 경로와 관계없이 모든 유물함이 횟수에 들어갑니다. 에픽이 1장이라도 나오면 횟수는 0으로 돌아갑니다.</li>
+  <li><strong>신화 천장</strong>: 신화 카드가 없는 「승리 유물함」이 40개 이어지면, 41번째 승리 유물함에 신화 카드가 확정됩니다.
+    <ul>
+      <li>횟수에 들어가는 유물함: 대전 승리로 얻은 유물함, 상점에서 신화석으로 산 유물함, 유료 패키지에 든 유물함</li>
+      <li>횟수에 들어가지 않는 유물함: 시즌 보상, 선물, 아레나 달성 보상, 안내 보상으로 받은 유물함</li>
+      <li>어느 유물함에서든 신화 카드가 나오면 횟수는 0으로 돌아갑니다.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="mythic">6. 첫 신화 선택과 중복 신화</h2>
+<ul>
+  <li>처음 얻는 신화 카드는 무작위가 아니라 그때의 후보 장비 중에서 직접 고릅니다. 전설 유물함은 신화가 확정이므로, 첫 신화를 아직 얻지 않았다면 사기 전에 고릅니다.</li>
+  <li>이미 신화 등급인 장비의 신화 카드를 또 얻으면 카드 대신 정수 500으로 바뀝니다.</li>
+</ul>
+
+<h2 id="win">7. 승리 유물함 순서</h2>
+<p>승리 유물함의 종류는 무작위가 아니라 정해진 20개 순서를 차례로 돕니다. 아레나 대전은 승리할 때마다, 파밍 모드와 온라인 대전은 2번 승리할 때마다 1개를 얻습니다.</p>
+<p class="note">일반 → 일반 → 정교한 → 일반 → 장인 → 일반 → 정교한 → 일반 → 일반 → 희귀 → 일반 → 정교한 → 일반 → 일반 → 장인 → 정교한 → 일반 → 일반 → 정교한 → 신비</p>
+<p>최고 아레나가 낮아 아직 얻을 수 없는 유물함 차례가 오면 그보다 낮은 유물함 중 얻을 수 있는 가장 높은 것으로 바뀝니다
+(장인: 최고 아레나 2부터, 희귀: 4부터, 신비: 6부터). 유물함 칸과 대기열(10개)이 모두 차 있으면 그 승리 유물함은 받지 못합니다.</p>
+<div class="table-wrap"><table><caption>승리 유물함 20개(한 바퀴) 안의 개수</caption><tr><th>최고 아레나</th><th>일반</th><th>정교한</th><th>장인</th><th>희귀</th><th>신비</th></tr><tr><td>1</td><td>11 (55%)</td><td>9 (45%)</td><td>0 (0%)</td><td>0 (0%)</td><td>0 (0%)</td></tr><tr><td>2–3</td><td>11 (55%)</td><td>5 (25%)</td><td>4 (20%)</td><td>0 (0%)</td><td>0 (0%)</td></tr><tr><td>4–5</td><td>11 (55%)</td><td>5 (25%)</td><td>2 (10%)</td><td>2 (10%)</td><td>0 (0%)</td></tr><tr><td>6–20</td><td>11 (55%)</td><td>5 (25%)</td><td>2 (10%)</td><td>1 (5%)</td><td>1 (5%)</td></tr></table></div>
+
+
+<h2 id="shop">8. 일일 상점의 무작위 상품</h2>
+<p>정수로 사는 일일 상점 상품 중 아래 넷은 무작위로 정해집니다. 정수는 유료로도 살 수 있으므로 함께 공개합니다. 장비는 모두 <a href="#items">4항</a>과 같은 후보와 가중치로 뽑습니다.</p>
+<div class="table-wrap"><table>
+<tr><th>상품</th><th>가격(정수)</th><th>구성</th><th>정해지는 때</th></tr>
+<tr><td>랜덤 장비 3개</td><td>500</td><td style="white-space:normal;text-align:left">노말 카드 3장, 한 장마다 전체 후보에서 따로 뽑음</td><td style="white-space:normal;text-align:left">매일 새로 정해지고, 사기 전에 내용을 보여 줌</td></tr>
+<tr><td>랜덤 에픽 장비</td><td>1,200</td><td style="white-space:normal;text-align:left">에픽 카드 1장, 전체 후보에서 뽑음</td><td style="white-space:normal;text-align:left">매일 새로 정해지고, 사기 전에 내용을 보여 줌</td></tr>
+<tr><td>주간 에픽 장비</td><td>2,000</td><td style="white-space:normal;text-align:left">에픽 카드 1장, 전체 후보에서 뽑음</td><td style="white-space:normal;text-align:left">매주 새로 정해지고, 사기 전에 내용을 보여 줌</td></tr>
+<tr><td>부위별 장비 5개</td><td>1,000</td><td style="white-space:normal;text-align:left">고른 부위의 노말 카드 5장, 한 장마다 그 부위 후보에서 따로 뽑음</td><td style="white-space:normal;text-align:left"><strong>살 때</strong> 정해짐(미리 보여 주지 않음)</td></tr>
+</table></div>
+<p>「부위별 장비 5개」의 장비별 확률 = 그 장비의 가중치 ÷ 고른 부위 후보의 가중치 합. 한 부위의 후보는 최고 아레나 1에서 1종, 이후 아레나마다 1종씩 늘어 6 이상에서 6종입니다.
+예: 6종 모두 가중치 1이면 카드 한 장마다 각 16.67%. 최고 아레나 1에서는 후보가 1종이라 5장 모두 그 장비입니다.</p>
+<div class="table-wrap"><table><caption>「부위별 장비 5개」 장비별 확률 (후보의 가중치가 모두 같을 때)</caption><tr><th>최고 아레나</th><th>고른 부위 후보</th><th>카드 한 장마다 장비별</th><th>5장 중 그 장비가 1장 이상</th></tr><tr><td>1</td><td>1종</td><td>100%</td><td>100%</td></tr><tr><td>2</td><td>2종</td><td>50%</td><td>96.88%</td></tr><tr><td>3</td><td>3종</td><td>33.33%</td><td>86.83%</td></tr><tr><td>4</td><td>4종</td><td>25%</td><td>76.27%</td></tr><tr><td>5</td><td>5종</td><td>20%</td><td>67.23%</td></tr><tr><td>6–20</td><td>6종</td><td>16.67%</td><td>59.81%</td></tr></table></div>
+<p class="note">가진 장비가 적을 때의 보너스나 소원 장비가 있으면 <a href="#items">4항</a>의 가중치대로 바뀝니다.</p>
+<p>「새로고침」(하루 3회, 정수 300 · 600 · 1,200)을 하면 랜덤 장비 3개와 랜덤 에픽 장비가 같은 방법으로 다시 정해집니다. 나머지 상품(무료 정수, 원하는 장비 1개, 스킬 강화 카드, 다음 영웅)은 무작위가 아닙니다.</p>
+
+
+<section class="en" id="en" lang="en">
+<h2>Drop Rates (English)</h2>
+<p class="lede">Myth Duel · Effective December 18, 2026</p>
+<ul>
+  <li>The odds are <strong>the same for every player</strong>. Spending, payment history and play time never change them. Only the conditions described below (best arena, number of items owned, wish item, pity counters) affect the results.</li>
+  <li>These are the exact values in the game code. Whenever odds or contents change, this page is updated on the same day with a new effective date.</li>
+  <li>A chest's contents are fixed <strong>the moment you get the chest</strong> and do not depend on how or when you open it.</li>
+  <li>Grades: Common (노말), Epic (에픽), Mythic (신화). Probabilities are rounded to two decimal places.</li>
+</ul>
+
+<h3>1. Relic Chest contents (best arena 1)</h3>
+<p>"Extra Epic roll" adds one Epic card per successful roll. Chests never contain Mythstone.</p>
+<div class="table-wrap"><table><tr><th>Chest</th><th>Source</th><th>Open time</th><th>Essence</th><th>Common cards</th><th>Guaranteed Epic</th><th>Extra Epic roll</th><th>Mythic</th><th>Skill cards</th></tr><tr><td>Common Relic Chest</td><td>Wins</td><td> 15 min</td><td>40</td><td>2</td><td>0</td><td>5% × 1</td><td>0%</td><td>1</td></tr><tr><td>Fine Relic Chest</td><td>Wins</td><td> 30 min</td><td>80</td><td>4</td><td>0</td><td>25% × 1</td><td>0%</td><td>2</td></tr><tr><td>Artisan Relic Chest</td><td>Wins from best arena 2 · shop</td><td>1 h</td><td>140</td><td>6</td><td>1</td><td>30% × 1</td><td>1%</td><td>4</td></tr><tr><td>Rare Relic Chest</td><td>Wins from best arena 4 · shop</td><td>2 h</td><td>240</td><td>8</td><td>2</td><td>50% × 1</td><td>8%</td><td>8</td></tr><tr><td>Mystic Relic Chest</td><td>Wins from best arena 6 · shop</td><td>4 h</td><td>400</td><td>12</td><td>4</td><td>50% × 2</td><td>30%</td><td>16</td></tr><tr><td>Legend Relic Chest</td><td>Shop only</td><td>Instant</td><td>800</td><td>18</td><td>6</td><td>100% × 2</td><td>100%</td><td>40</td></tr></table></div>
+
+<p>Chests bought with Mythstone open immediately and have the same contents and odds as the chest of the same name from wins.</p>
+<div class="table-wrap"><table><tr><th>Chest</th><th>Price (Mythstone)</th><th>Daily limit</th></tr><tr><td>Artisan Relic Chest</td><td>3</td><td>None</td></tr><tr><td>Rare Relic Chest</td><td>5</td><td>None</td></tr><tr><td>Mystic Relic Chest</td><td>10</td><td>3</td></tr><tr><td>Legend Relic Chest</td><td>20</td><td>1</td></tr></table></div>
+
+<p>Chests in paid packages (the Starter Pack's Mystic chest, the Arena Pack's Mystic or Legend chest) open at purchase with the odds above.</p>
+
+<h3>2. Epic and Mythic cards</h3>
+<p>Guaranteed Epics plus extra rolls, not counting the pity Epic.</p>
+<div class="table-wrap"><table><tr><th>Chest</th><th>Epic cards (probability)</th><th>Mythic card</th></tr><tr><td>Common Relic Chest</td><td>0: 95% · 1: 5%</td><td>0%</td></tr><tr><td>Fine Relic Chest</td><td>0: 75% · 1: 25%</td><td>0%</td></tr><tr><td>Artisan Relic Chest</td><td>1: 70% · 2: 30%</td><td>1%</td></tr><tr><td>Rare Relic Chest</td><td>2: 50% · 3: 50%</td><td>8%</td></tr><tr><td>Mystic Relic Chest</td><td>4: 25% · 5: 50% · 6: 25%</td><td>30%</td></tr><tr><td>Legend Relic Chest</td><td>8: 100%</td><td>100%</td></tr></table></div>
+
+
+<h3>3. Arena bonus</h3>
+<p>Essence and Common card counts are multiplied by 1 + 0.05 × (n − 1) for best arena n, rounded. Epic, Mythic and skill card counts and all probabilities do not change with arena.</p>
+<div class="table-wrap"><table><caption>Essence / Common cards per chest</caption><tr><th>Best arena</th><th>Multiplier</th><th>Common</th><th>Fine</th><th>Artisan</th><th>Rare</th><th>Mystic</th><th>Legend</th></tr><tr><td>1. Hero's Meadow I</td><td>×1.00</td><td>40 / 2</td><td>80 / 4</td><td>140 / 6</td><td>240 / 8</td><td>400 / 12</td><td>800 / 18</td></tr><tr><td>2. Hero's Meadow II</td><td>×1.05</td><td>42 / 2</td><td>84 / 4</td><td>147 / 6</td><td>252 / 8</td><td>420 / 13</td><td>840 / 19</td></tr><tr><td>3. Ancient Forest I</td><td>×1.10</td><td>44 / 2</td><td>88 / 4</td><td>154 / 7</td><td>264 / 9</td><td>440 / 13</td><td>880 / 20</td></tr><tr><td>4. Ancient Forest II</td><td>×1.15</td><td>46 / 2</td><td>92 / 5</td><td>161 / 7</td><td>276 / 9</td><td>460 / 14</td><td>920 / 21</td></tr><tr><td>5. Fae Sanctuary</td><td>×1.20</td><td>48 / 2</td><td>96 / 5</td><td>168 / 7</td><td>288 / 10</td><td>480 / 14</td><td>960 / 22</td></tr><tr><td>6. Sun Temple I</td><td>×1.25</td><td>50 / 3</td><td>100 / 5</td><td>175 / 8</td><td>300 / 10</td><td>500 / 15</td><td>1000 / 23</td></tr><tr><td>7. Sun Temple II</td><td>×1.30</td><td>52 / 3</td><td>104 / 5</td><td>182 / 8</td><td>312 / 10</td><td>520 / 16</td><td>1040 / 23</td></tr><tr><td>8. Thunder Citadel I</td><td>×1.35</td><td>54 / 3</td><td>108 / 5</td><td>189 / 8</td><td>324 / 11</td><td>540 / 16</td><td>1080 / 24</td></tr><tr><td>9. Thunder Citadel II</td><td>×1.40</td><td>56 / 3</td><td>112 / 6</td><td>196 / 8</td><td>336 / 11</td><td>560 / 17</td><td>1120 / 25</td></tr><tr><td>10. Golden Olympus</td><td>×1.45</td><td>58 / 3</td><td>116 / 6</td><td>203 / 9</td><td>348 / 12</td><td>580 / 17</td><td>1160 / 26</td></tr><tr><td>11. Frozen Gorge I</td><td>×1.50</td><td>60 / 3</td><td>120 / 6</td><td>210 / 9</td><td>360 / 12</td><td>600 / 18</td><td>1200 / 27</td></tr><tr><td>12. Frozen Gorge II</td><td>×1.55</td><td>62 / 3</td><td>124 / 6</td><td>217 / 9</td><td>372 / 12</td><td>620 / 19</td><td>1240 / 28</td></tr><tr><td>13. Underworld I</td><td>×1.60</td><td>64 / 3</td><td>128 / 6</td><td>224 / 10</td><td>384 / 13</td><td>640 / 19</td><td>1280 / 29</td></tr><tr><td>14. Underworld II</td><td>×1.65</td><td>66 / 3</td><td>132 / 7</td><td>231 / 10</td><td>396 / 13</td><td>660 / 20</td><td>1320 / 30</td></tr><tr><td>15. Eternal Niflheim</td><td>×1.70</td><td>68 / 3</td><td>136 / 7</td><td>238 / 10</td><td>408 / 14</td><td>680 / 20</td><td>1360 / 31</td></tr><tr><td>16. Dragon Crater I</td><td>×1.75</td><td>70 / 4</td><td>140 / 7</td><td>245 / 11</td><td>420 / 14</td><td>700 / 21</td><td>1400 / 32</td></tr><tr><td>17. Dragon Crater II</td><td>×1.80</td><td>72 / 4</td><td>144 / 7</td><td>252 / 11</td><td>432 / 14</td><td>720 / 22</td><td>1440 / 32</td></tr><tr><td>18. Temple of Time</td><td>×1.85</td><td>74 / 4</td><td>148 / 7</td><td>259 / 11</td><td>444 / 15</td><td>740 / 22</td><td>1480 / 33</td></tr><tr><td>19. Starlight Rift</td><td>×1.90</td><td>76 / 4</td><td>152 / 8</td><td>266 / 11</td><td>456 / 15</td><td>760 / 23</td><td>1520 / 34</td></tr><tr><td>20. Summit of Gods</td><td>×1.95</td><td>78 / 4</td><td>156 / 8</td><td>273 / 12</td><td>468 / 16</td><td>780 / 23</td><td>1560 / 35</td></tr></table></div>
+
+
+<h3>4. Which item drops</h3>
+<p>There are 36 items: 6 gear slots (weapon, helm, armor, gloves, boots, accessory) with 6 items each. Your best arena decides which items can drop.</p>
+<div class="table-wrap"><table><tr><th>Best arena</th><th>Items per gear slot</th><th>Items in the pool</th><th>Each item with equal weight</th></tr><tr><td>1</td><td>1</td><td>6</td><td>16.67%</td></tr><tr><td>2</td><td>2</td><td>12</td><td>8.33%</td></tr><tr><td>3</td><td>3</td><td>18</td><td>5.56%</td></tr><tr><td>4</td><td>4</td><td>24</td><td>4.17%</td></tr><tr><td>5</td><td>5</td><td>30</td><td>3.33%</td></tr><tr><td>6–20</td><td>6</td><td>36</td><td>2.78%</td></tr></table></div>
+
+<ul>
+  <li>Every item in the pool has weight 1.</li>
+  <li>While you own fewer than 12 kinds of item, items you don't own weigh ×2.</li>
+  <li>From best arena 7 (Sun Temple II) you can set one wish item, which always weighs ×3 (×6 while the ×2 unowned bonus also applies).</li>
+  <li>Chance of an item = its weight ÷ the sum of all weights in the pool. Examples: 36 items, all weight 1 → 2.78% each. 36 items, 12+ owned, a wish item → wish 7.89% (3/38), others 2.63% (1/38) each.</li>
+  <li><strong>Common cards</strong>: the chest first picks 1, 2 or 3 item kinds (1/3 each), chosen by weight without repeats; each Common card then goes to one of those kinds with equal chance.</li>
+  <li><strong>Epic cards</strong>: each card is drawn by weight on its own. <strong>Mythic card</strong>: drawn by weight, except your first Mythic, which you pick yourself.</li>
+</ul>
+
+<h3>5. Pity</h3>
+<ul>
+  <li><strong>Epic pity</strong>: after 5 chests in a row with no Epic card (any chest counts), the next chest adds one Epic card. Any Epic resets the counter.</li>
+  <li><strong>Mythic pity</strong>: after 40 "win chests" in a row with no Mythic, the 41st win chest has a guaranteed Mythic. Win chests are chests from match wins, chests bought with Mythstone, and chests in paid packages. Season, gift, arena-milestone and guide reward chests do not count. A Mythic from any chest resets the counter.</li>
+</ul>
+
+<h3>6. First Mythic and duplicates</h3>
+<p>Your first Mythic card is not random: you pick the item from the current pool (for a Legend chest, before buying it). A Mythic card for an item that is already Mythic turns into 500 Essence.</p>
+
+<h3>7. Win chest order</h3>
+<p>Win chests follow a fixed 20-step cycle, not a random roll. You get one per arena win, and one per 2 wins in Farm mode or online matches.</p>
+<p class="note">Common → Common → Fine → Common → Artisan → Common → Fine → Common → Common → Rare → Common → Fine → Common → Common → Artisan → Fine → Common → Common → Fine → Mystic</p>
+<p>A chest you can't get yet steps down to the best one you can (Artisan from best arena 2, Rare from 4, Mystic from 6). If all chest slots and the 10-chest queue are full, that win chest is lost.</p>
+<div class="table-wrap"><table><caption>Chests in one 20-win cycle</caption><tr><th>Best arena</th><th>Common</th><th>Fine</th><th>Artisan</th><th>Rare</th><th>Mystic</th></tr><tr><td>1</td><td>11 (55%)</td><td>9 (45%)</td><td>0 (0%)</td><td>0 (0%)</td><td>0 (0%)</td></tr><tr><td>2–3</td><td>11 (55%)</td><td>5 (25%)</td><td>4 (20%)</td><td>0 (0%)</td><td>0 (0%)</td></tr><tr><td>4–5</td><td>11 (55%)</td><td>5 (25%)</td><td>2 (10%)</td><td>2 (10%)</td><td>0 (0%)</td></tr><tr><td>6–20</td><td>11 (55%)</td><td>5 (25%)</td><td>2 (10%)</td><td>1 (5%)</td><td>1 (5%)</td></tr></table></div>
+
+
+<h3>8. Random daily-shop items</h3>
+<p>Four daily-shop items bought with Essence (which can be bought with money) are random. All use the pool and weights in section 4.</p>
+<div class="table-wrap"><table>
+<tr><th>Item</th><th>Essence</th><th>Contents</th><th>When it is decided</th></tr>
+<tr><td>Random Common ×3</td><td>500</td><td style="white-space:normal;text-align:left">3 Common cards, each drawn on its own</td><td style="white-space:normal;text-align:left">Daily; shown before you buy</td></tr>
+<tr><td>Random Epic</td><td>1,200</td><td style="white-space:normal;text-align:left">1 Epic card</td><td style="white-space:normal;text-align:left">Daily; shown before you buy</td></tr>
+<tr><td>Weekly Epic</td><td>2,000</td><td style="white-space:normal;text-align:left">1 Epic card</td><td style="white-space:normal;text-align:left">Weekly; shown before you buy</td></tr>
+<tr><td>Pick a Gear Slot</td><td>1,000</td><td style="white-space:normal;text-align:left">5 Common cards of the slot you pick, each drawn on its own from that slot's pool</td><td style="white-space:normal;text-align:left"><strong>At purchase</strong> (not shown in advance)</td></tr>
+</table></div>
+<p>For "Pick a Gear Slot", an item's chance per card = its weight ÷ the sum of weights in that slot's pool, which has 1 item at best arena 1 and one more per arena up to 6. Example: 6 items of weight 1 → 16.67% each.</p>
+<div class="table-wrap"><table><caption>"Pick a Gear Slot" odds per item (all candidates of equal weight)</caption><tr><th>Best arena</th><th>Items in the slot</th><th>Per card, each item</th><th>At least 1 of 5 cards</th></tr><tr><td>1</td><td>1</td><td>100%</td><td>100%</td></tr><tr><td>2</td><td>2</td><td>50%</td><td>96.88%</td></tr><tr><td>3</td><td>3</td><td>33.33%</td><td>86.83%</td></tr><tr><td>4</td><td>4</td><td>25%</td><td>76.27%</td></tr><tr><td>5</td><td>5</td><td>20%</td><td>67.23%</td></tr><tr><td>6–20</td><td>6</td><td>16.67%</td><td>59.81%</td></tr></table></div>
+<p class="note">The bonus for owning few items and the wish item change these by the weights in section 4.</p>
+<p>Refreshing the shop (3 a day: 300 / 600 / 1,200 Essence) rerolls Random Common ×3 and Random Epic the same way.</p>
+</section>
+
+<p class="meta"><a href="./">Myth Duel</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a> · 문의 <a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
+
+</main>
+</body>
+</html>
