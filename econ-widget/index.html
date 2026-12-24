@@ -1,4 +1,83 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>경제지표위젯</title>
-<style>body{font-family:-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.7;color:#111827}h1{font-size:28px}a{color:#B45309}</style></head><body>
-<h1>경제지표위젯</h1><p>CPI·FOMC·고용보고서 같은 미국 경제지표 발표 일정을 <b>내 포트폴리오 기준</b>으로 줄 세우는 iOS 앱. 발표 전엔 내 종목 민감도, 발표 뒤엔 내 포트가 실제로 얼마나 움직였는지.</p>
-<p><a href="privacy.html">개인정보 처리방침</a> · <a href="support.html">지원</a></p></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경제지표위젯 - 내 포트 기준 미국 경제 캘린더</title>
+<meta name="description" content="CPI, FOMC, 고용보고서 발표 일정을 내 보유 종목 기준으로 다시 줄 세우고, 발표 뒤 내 포트가 얼마나 움직였는지 위젯으로 보여 주는 iPhone 앱입니다.">
+<link rel="canonical" href="https://heysep.github.io/econ-widget/">
+<link rel="icon" href="icon.png">
+<meta name="apple-itunes-app" content="app-id=6811151963">
+<meta property="og:type" content="website">
+<meta property="og:title" content="경제지표위젯 - 내 포트 기준 미국 경제 캘린더">
+<meta property="og:description" content="CPI, FOMC, 고용보고서 발표 일정을 내 보유 종목 기준으로 다시 줄 세우고, 발표 뒤 내 포트가 얼마나 움직였는지 위젯으로 보여 주는 iPhone 앱입니다.">
+<meta property="og:url" content="https://heysep.github.io/econ-widget/">
+<meta property="og:image" content="https://heysep.github.io/econ-widget/icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111317">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "경제지표위젯", "description": "CPI, FOMC, 고용보고서 발표 일정을 내 보유 종목 기준으로 다시 줄 세우고, 발표 뒤 내 포트가 얼마나 움직였는지 위젯으로 보여 주는 iPhone 앱입니다.", "operatingSystem": "iOS", "applicationCategory": "FinanceApplication", "url": "https://heysep.github.io/econ-widget/", "image": "https://heysep.github.io/econ-widget/icon.png", "inLanguage": "ko", "installUrl": "https://apps.apple.com/kr/app/id6811151963", "sameAs": ["https://apps.apple.com/kr/app/id6811151963"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Organization", "name": "heysep studio"}}</script>
+<style>
+:root{--bg:#FFFFFF;--fg:#111827;--muted:#4B5563;--rule:#E5E7EB;--accent:#A3470A;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#F3F4F6;--muted:#A3AAB5;--rule:#2B3038;--accent:#F2A65A}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+main{max-width:60rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,h2{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.75rem);margin:0 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:2.5rem 0 .75rem;padding:0;border:0}
+p{margin:0 0 1rem;max-width:38rem}
+p,li{text-wrap:balance}
+.nb{white-space:nowrap}
+a{color:var(--accent)}
+.top{display:grid;gap:2.5rem;align-items:center}
+.app{display:flex;align-items:center;gap:.75rem;margin:0 0 1.5rem;font-weight:600}
+.app img{width:48px;height:48px;border-radius:11px}
+.lede{color:var(--muted);font-size:1.1rem;margin-bottom:1.75rem}
+.get{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:0}
+.get a{display:inline-flex;align-items:center;min-height:48px}
+.get a.main{padding:0 1.4rem;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.shot img{display:block;width:100%;max-width:17rem;height:auto;margin:0 auto;border-radius:28px;border:1px solid var(--rule)}
+.shot.wide img{max-width:32rem;border-radius:18px}
+.more{margin-top:3.5rem;max-width:38rem}
+.more ul{margin:0 0 1rem;padding-left:1.2rem}
+.more li{margin:.5rem 0}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (min-width:760px){main{padding-top:5rem}.top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.top.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div>
+<p class="app"><img src="icon.png" alt="" width="48" height="48">경제지표위젯</p>
+<h1>CPI, FOMC 발표가 내 포트에 얼마나 큰 일인지</h1>
+<p class="lede">CPI, FOMC, 고용보고서 발표 일정을 내 보유 종목 기준으로 다시 줄 세우고, 발표 뒤 내 포트가 얼마나 움직였는지 위젯으로 보여 <span class="nb">주는 iPhone 앱입니다.</span></p>
+<p class="get">
+<a class="main" href="https://apps.apple.com/kr/app/id6811151963">App Store에서 받기</a>
+</p>
+</div>
+<div class="shot"><img src="screen.webp" width="560" height="1217" alt="경제지표위젯 앱 화면"></div>
+</div>
+<div class="more">
+<p>경제지표 발표 날짜는 어디서나 볼 수 있지만, 그 발표가 내 계좌에 얼마나 큰 일인지는 따로 알려 주지 않습니다. 경제지표위젯은 미국 주식과 ETF 보유 종목, 비중을 넣으면 지표마다 내 포트 <span class="nb">영향도(0~10)를</span> 계산해 일정을 <span class="nb">다시 줄 세웁니다.</span></p>
+<p>발표 전에는 남은 날과 함께, 예상보다 높게 나왔을 때 어느 종목이 어느 방향으로 반응해 온 경향이 있는지 보여 줍니다. 발표 뒤에는 전일 종가에서 발표 뒤 가격까지 내 포트가 실제로 얼마나 움직였는지, 시장(SPY) 대비 얼마인지, 종목별 <span class="nb">기여를 보여 줍니다.</span></p>
+<p>다루는 지표는 CPI, PPI, PCE, GDP, 고용보고서, FOMC 와 내가 가진 개별주의 실적발표일입니다. 시간은 한국 시간으로 표시합니다. 종목과 비중은 이 기기에만 저장되고 서버, 계정, 로그인이 없습니다. 이 앱은 <span class="nb">투자 자문이 아닙니다.</span></p>
+<h2>할 수 있는 일</h2>
+<ul>
+<li>내 보유 종목 기준 경제지표 일정과 내 포트 영향도(0~10)</li>
+<li>발표 뒤 내 포트 움직임, 시장 대비, 종목별 기여</li>
+<li>홈 화면 위젯 2종과 잠금화면 위젯</li>
+<li>증권 앱 보유 종목 화면을 캡처해 넣으면 기기 안에서 읽기</li>
+<li>발표 전날 저녁 알림</li>
+</ul>
+
+</div>
+<nav class="links" aria-label="안내 문서">
+<a href="support.html">지원</a>
+<a href="privacy.html">개인정보 처리방침</a>
+</nav>
+</main>
+</body>
+</html>

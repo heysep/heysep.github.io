@@ -3,27 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>잎갈피</title>
-<link rel="stylesheet" href="style.css">
+<title>잎갈피 - 길에서 만난 풀을 압화로, 잠금화면으로</title>
+<meta name="description" content="식물 사진 한 장을 아이폰 안에서 압화 그림으로 만들고, 이름 후보를 보여 주고, 잠금화면 이미지로 만드는 앱입니다.">
+<link rel="canonical" href="https://heysep.github.io/ipgalpi/">
+<link rel="icon" href="icon.png">
+<meta name="apple-itunes-app" content="app-id=6810893575">
+<meta property="og:type" content="website">
+<meta property="og:title" content="잎갈피 - 길에서 만난 풀을 압화로, 잠금화면으로">
+<meta property="og:description" content="식물 사진 한 장을 아이폰 안에서 압화 그림으로 만들고, 이름 후보를 보여 주고, 잠금화면 이미지로 만드는 앱입니다.">
+<meta property="og:url" content="https://heysep.github.io/ipgalpi/">
+<meta property="og:image" content="https://heysep.github.io/ipgalpi/icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F1E3">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1A1710">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "잎갈피", "description": "식물 사진 한 장을 아이폰 안에서 압화 그림으로 만들고, 이름 후보를 보여 주고, 잠금화면 이미지로 만드는 앱입니다.", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "url": "https://heysep.github.io/ipgalpi/", "image": "https://heysep.github.io/ipgalpi/icon.png", "inLanguage": "ko", "installUrl": "https://apps.apple.com/kr/app/id6810893575", "sameAs": ["https://apps.apple.com/kr/app/id6810893575"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Organization", "name": "heysep studio"}}</script>
+<style>
+:root{--bg:#F7F1E3;--fg:#2F2A1E;--muted:#6B6252;--rule:#E6D6B2;--accent:#4F6B3A;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1A1710;--fg:#F1E8D3;--muted:#B7AD97;--rule:#4A4231;--accent:#9DB87F}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+main{max-width:60rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,h2{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.75rem);margin:0 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:2.5rem 0 .75rem;padding:0;border:0}
+p{margin:0 0 1rem;max-width:38rem}
+p,li{text-wrap:balance}
+.nb{white-space:nowrap}
+a{color:var(--accent)}
+.top{display:grid;gap:2.5rem;align-items:center}
+.app{display:flex;align-items:center;gap:.75rem;margin:0 0 1.5rem;font-weight:600}
+.app img{width:48px;height:48px;border-radius:11px}
+.lede{color:var(--muted);font-size:1.1rem;margin-bottom:1.75rem}
+.get{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:0}
+.get a{display:inline-flex;align-items:center;min-height:48px}
+.get a.main{padding:0 1.4rem;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.shot img{display:block;width:100%;max-width:17rem;height:auto;margin:0 auto;border-radius:28px;border:1px solid var(--rule)}
+.shot.wide img{max-width:32rem;border-radius:18px}
+.more{margin-top:3.5rem;max-width:38rem}
+.more ul{margin:0 0 1rem;padding-left:1.2rem}
+.more li{margin:.5rem 0}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (min-width:760px){main{padding-top:5rem}.top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.top.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <main>
-
-<h1>잎갈피</h1>
-<p class="lede">길에서 만난 풀을 압화로 남겨요</p>
-
-<p>퇴근길에 처음 보는 풀을 봤습니다. 사진은 찍었는데, 그 사진은 앨범 어딘가로 사라집니다.
-잎갈피는 그 사진을 압화로 만들어, 언제 어디서 만났는지와 함께 갈피에 꽂아 둡니다.</p>
-
+<div class="top">
+<div>
+<p class="app"><img src="icon.png" alt="" width="48" height="48">잎갈피</p>
+<h1>사진 한 장을 압화 한 장으로</h1>
+<p class="lede">식물 사진 한 장을 아이폰 안에서 압화 그림으로 만들고, 이름 후보를 보여 주고, 잠금화면 <span class="nb">이미지로 만드는 앱입니다.</span></p>
+<p class="get">
+<a class="main" href="https://apps.apple.com/kr/app/id6810893575">App Store에서 받기</a>
+</p>
+</div>
+<div class="shot"><img src="screen.webp" width="560" height="1217" alt="잎갈피 앱 화면"></div>
+</div>
+<div class="more">
+<p>잎갈피는 길에서 찍은 풀이나 꽃 사진에서 식물만 오려 내 종이에 눌러 말린 것 같은 압화 그림으로 만듭니다. 이 과정은 아이폰 안에서 일어나고 <span class="nb">계정이 필요 없습니다.</span></p>
+<p>이름을 모르면 이름 후보를 보여 줍니다. 한국 이름이 표에 있는 식물은 한국 이름으로, 없는 식물은 학명으로 보여 줍니다. 후보는 참고용이고, 후보를 눌러야 이름칸에 들어가며 직접 적어도 됩니다. 이름 찾기를 쓸 때만 사진 축소본 한 장이 Pl@ntNet 으로 보내집니다. 식물을 먹거나 약으로 쓸지 판단하는 <span class="nb">데는 쓰지 마세요.</span></p>
+<p>모은 표본은 종이 세 가지 중 하나를 골라 잠금화면 이미지로 저장하고, 위젯으로 홈 화면에 올릴 수 있습니다. 이름 찾기는 하루 횟수가 있습니다. 처음 사흘은 하루 5번, 그 뒤로는 하루 1번이고 플러스는 하루 30번입니다. <span class="nb">앱 화면은 한국어입니다.</span></p>
+<h2>할 수 있는 일</h2>
 <ul>
-<li>사진 한 장이 압화 한 장으로 — 기기 안에서, 계정 없이</li>
-<li>이름을 몰라도 후보를 찾아 줍니다. 모르면 모른다고 합니다</li>
-<li>모은 표본으로 잠금화면과 위젯을 만듭니다</li>
+<li>사진 한 장으로 만드는 압화 그림</li>
+<li>이름 후보 보기 (한국 이름 또는 학명)</li>
+<li>이름, 장소, 날짜를 적는 라벨</li>
+<li>잠금화면 이미지 만들기, 종이 세 가지</li>
+<li>홈 화면 위젯</li>
 </ul>
 
-<p class="meta"><a href="support.html">지원</a> · <a href="privacy.html">개인정보처리방침</a> ·
-<a href="terms.html">이용약관</a> · <a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
-
+</div>
+<nav class="links" aria-label="안내 문서">
+<a href="support.html">지원</a>
+<a href="privacy.html">개인정보 처리방침</a>
+<a href="terms.html">이용약관</a>
+</nav>
 </main>
 </body>
 </html>

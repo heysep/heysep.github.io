@@ -1,4 +1,84 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIX 알림</title>
-<style>body{font-family:-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.7;color:#111827}h1{font-size:28px}a{color:#007AFF}</style></head><body>
-<h1>VIX 알림</h1><p>「VIX 가 30 을 넘으면」 같은 조건을 넣어 두면 서버가 15초마다 지수를 지켜보다가 넘는 순간 iPhone 으로 푸시를 보내는 iOS 앱. 알림에 지수 시각이 같이 적혀 오고, 계정은 없습니다. 「신호 이력」은 과거에 VIX 가 그 선을 넘은 날 TQQQ·SOXL 을 샀다면 그 뒤 어땠는지를 실제 종가로 잰 기록입니다 — 미래 수익을 말하지 않습니다.</p>
-<p><a href="privacy.html">개인정보 처리방침</a> · <a href="support.html">지원</a></p></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIX 알림 - 변동성 지수(공포지수) 푸시 알림</title>
+<meta name="description" content="VIX 가 내가 정한 값을 넘는 순간 iPhone 과 안드로이드로 푸시를 보냅니다. 계정 없이 쓰고, 서버가 15초마다 지수를 확인합니다.">
+<link rel="canonical" href="https://heysep.github.io/vixalert/">
+<link rel="icon" href="icon.png">
+<meta name="apple-itunes-app" content="app-id=6814598903">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VIX 알림 - 변동성 지수(공포지수) 푸시 알림">
+<meta property="og:description" content="VIX 가 내가 정한 값을 넘는 순간 iPhone 과 안드로이드로 푸시를 보냅니다. 계정 없이 쓰고, 서버가 15초마다 지수를 확인합니다.">
+<meta property="og:url" content="https://heysep.github.io/vixalert/">
+<meta property="og:image" content="https://heysep.github.io/vixalert/icon.png">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111317">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "VIX 알림", "description": "VIX 가 내가 정한 값을 넘는 순간 iPhone 과 안드로이드로 푸시를 보냅니다. 계정 없이 쓰고, 서버가 15초마다 지수를 확인합니다.", "operatingSystem": "iOS, Android", "applicationCategory": "FinanceApplication", "url": "https://heysep.github.io/vixalert/", "image": "https://heysep.github.io/vixalert/icon.png", "inLanguage": "ko", "installUrl": "https://apps.apple.com/kr/app/id6814598903", "sameAs": ["https://apps.apple.com/kr/app/id6814598903", "https://play.google.com/store/apps/details?id=com.heysep.vixalert"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Organization", "name": "heysep studio"}}</script>
+<style>
+:root{--bg:#FFFFFF;--fg:#111827;--muted:#4B5563;--rule:#E5E7EB;--accent:#0060C9;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#111317;--fg:#F3F4F6;--muted:#A3AAB5;--rule:#2B3038;--accent:#6CB2FF}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+main{max-width:60rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,h2{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.9rem,5vw,2.75rem);margin:0 0 1rem;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:2.5rem 0 .75rem;padding:0;border:0}
+p{margin:0 0 1rem;max-width:38rem}
+p,li{text-wrap:balance}
+.nb{white-space:nowrap}
+a{color:var(--accent)}
+.top{display:grid;gap:2.5rem;align-items:center}
+.app{display:flex;align-items:center;gap:.75rem;margin:0 0 1.5rem;font-weight:600}
+.app img{width:48px;height:48px;border-radius:11px}
+.lede{color:var(--muted);font-size:1.1rem;margin-bottom:1.75rem}
+.get{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;margin:0}
+.get a{display:inline-flex;align-items:center;min-height:48px}
+.get a.main{padding:0 1.4rem;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.shot img{display:block;width:100%;max-width:17rem;height:auto;margin:0 auto;border-radius:28px;border:1px solid var(--rule)}
+.shot.wide img{max-width:32rem;border-radius:18px}
+.more{margin-top:3.5rem;max-width:38rem}
+.more ul{margin:0 0 1rem;padding-left:1.2rem}
+.more li{margin:.5rem 0}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (min-width:760px){main{padding-top:5rem}.top{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.top.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+<div>
+<p class="app"><img src="icon.png" alt="" width="48" height="48">VIX 알림</p>
+<h1>VIX 가 정한 값을 넘는 순간 푸시로 알려 드려요</h1>
+<p class="lede">VIX 가 내가 정한 값을 넘는 순간 iPhone 과 안드로이드로 푸시를 보냅니다. 계정 없이 쓰고, 서버가 <span class="nb">15초마다 지수를 확인합니다.</span></p>
+<p class="get">
+<a class="main" href="https://apps.apple.com/kr/app/id6814598903">App Store에서 받기</a>
+<a href="https://play.google.com/store/apps/details?id=com.heysep.vixalert">Google Play에서 받기</a>
+</p>
+</div>
+<div class="shot"><img src="screen.webp" width="560" height="1217" alt="VIX 알림 앱 화면"></div>
+</div>
+<div class="more">
+<p>VIX 는 미국 S&amp;P 500 옵션 가격으로 계산하는 변동성 지수로, 흔히 공포지수라고 부릅니다. VIX 알림은 이 숫자 하나만 지켜보는 앱입니다. 「30 이상으로 <span class="nb">올라가면」처럼</span> 값과 방향을 정해 두면, 서버가 15초마다 지수를 읽다가 선을 넘는 <span class="nb">순간 푸시를 보냅니다.</span></p>
+<p>계정, 로그인, 이메일 인증이 없습니다. 앱을 열고 값 하나와 방향 하나를 고르면 끝입니다. 알림에는 그 순간의 VIX 값과 시각이 함께 적혀 옵니다. 같은 알림은 한 거래일에 한 번만 보내고, 서버가 잠시 멈췄다 살아나면 놓친 알림을 「지연 <span class="nb">발송」으로</span> 표시해 보냅니다.</p>
+<p>무료로 지금 VIX, 알림 1개, 알림 이력, 위젯을 쓸 수 있습니다. Pro(1회 결제, 구독 <span class="nb">아님)는</span> 알림을 20개까지 걸 수 있고, 과거에 VIX 가 그 값을 넘은 날들의 TQQQ, SOXL, QQQ, SPY 종가 기록 전체를 볼 수 있습니다. 이 앱은 정보를 보여 줄 뿐 <span class="nb">투자 자문이 아닙니다.</span></p>
+<h2>할 수 있는 일</h2>
+<ul>
+<li>값과 방향만 정하면 서버가 15초마다 확인하고 넘는 순간 푸시</li>
+<li>알림마다 그 순간의 VIX 값과 시각 표시</li>
+<li>보냄, 지연 발송, 실패까지 남기는 90일 알림 이력</li>
+<li>홈 화면과 잠금화면 위젯</li>
+<li>계정 없이 바로 사용</li>
+</ul>
+
+</div>
+<nav class="links" aria-label="안내 문서">
+<a href="support.html">지원</a>
+<a href="privacy.html">개인정보 처리방침</a>
+</nav>
+</main>
+</body>
+</html>
