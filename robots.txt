@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://heysep.github.io/notes/sitemap.xml
+Sitemap: https://heysep.github.io/sitemap.xml
