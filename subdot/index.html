@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://heysep.github.io/subdot/icon.png">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F2F7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "서브닷", "description": "매달 나가는 구독과 정기결제를 버블과 결제일 달력으로 한눈에 봅니다. 결제 전에 알려 주고, 같은 구독을 더 싸게 받는 길도 찾아 줍니다. 계정 없이, 광고 없이.", "operatingSystem": "iOS, Android", "applicationCategory": "FinanceApplication", "url": "https://heysep.github.io/subdot/", "image": "https://heysep.github.io/subdot/icon.png", "inLanguage": "ko", "installUrl": "https://apps.apple.com/kr/app/id6840336080", "sameAs": ["https://apps.apple.com/kr/app/id6840336080", "https://play.google.com/store/apps/details?id=com.heysep.subdot"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Organization", "name": "heysep studio"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "서브닷", "description": "매달 나가는 구독과 정기결제를 버블과 결제일 달력으로 한눈에 봅니다. 결제 전에 알려 주고, 같은 구독을 더 싸게 받는 길도 찾아 줍니다. 계정 없이, 광고 없이.", "operatingSystem": "iOS, Android", "applicationCategory": "FinanceApplication", "url": "https://heysep.github.io/subdot/", "image": "https://heysep.github.io/subdot/icon.png", "inLanguage": ["ko", "en"], "installUrl": "https://apps.apple.com/kr/app/id6840336080", "sameAs": ["https://apps.apple.com/kr/app/id6840336080", "https://play.google.com/store/apps/details?id=com.heysep.subdot"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Organization", "name": "heysep studio"}}</script>
 <style>
 :root{--bg:#F2F2F7;--fg:#111111;--muted:#55555A;--rule:#DCDCE0;--accent:#C41E1A;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#121212;--fg:#FFFFFF;--muted:#A1A1A6;--rule:#2C2C2C;--accent:#FF6B63}}
@@ -41,6 +41,10 @@ a{color:var(--accent)}
 .more{margin-top:3.5rem;max-width:38rem}
 .more ul{margin:0 0 1rem;padding-left:1.2rem}
 .more li{margin:.5rem 0}
+.lang{margin:0 0 .5rem}
+.lang a{display:inline-flex;align-items:center;min-height:44px}
+.en{margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--rule);word-break:normal}
+.en h1{max-width:38rem}
 .links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
 .links a{display:inline-flex;align-items:center;min-height:44px}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
@@ -49,6 +53,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 </head>
 <body>
 <main>
+<p class="lang"><a href="#en" lang="en">English</a></p>
 <div class="top">
 <div>
 <p class="app"><img src="icon.png" alt="" width="48" height="48">서브닷</p>
@@ -83,11 +88,11 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 
 <h2>자주 묻는 것</h2>
 <p><strong>구독 정보는 어디에 저장되나요?</strong><br>
-이 폰 안에만 저장됩니다. 서버에 사본이 없습니다. 기기를 바꾸실 때는 더보기의 「백업 <span class="nb">복사」로 옮겨 주세요.</span></p>
+이 폰 안에 저장됩니다. 저희 서버가 없고 저희에게 오는 사본도 없습니다. 기기를 바꾸실 때는 더보기의 「백업 <span class="nb">복사」로 옮겨 주세요.</span></p>
 <p><strong>계정이 필요한가요?</strong><br>
 아니요. 회원가입도 로그인도 없습니다.</p>
 <p><strong>「더 싸게 받는 법」의 혜택 정보는 어디서 오나요?</strong><br>
-각 회사의 공식 페이지나 최근 보도에서 확인한 내용이고, 앱에서 항목마다 출처와 확인한 날을 함께 보여 드립니다.
+한국 혜택이라 앱 통화가 원화일 때만 나옵니다. 각 회사의 공식 페이지나 최근 보도에서 확인한 내용이고, 앱에서 항목마다 출처와 확인한 날을 함께 보여 드립니다.
 혜택과 요금은 바뀔 수 있으니 가입하기 전에 출처에서 꼭 확인해 주세요. 서브닷은 이 회사들과 관련이 없고 소개 대가를 받지 않습니다.
 틀린 정보를 보셨다면 <span class="nb">메일로 알려 주세요.</span></p>
 <p><strong>카드·은행이나 앱스토어 구독 목록을 자동으로 가져오나요?</strong><br>
@@ -95,8 +100,45 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius
 <p><strong>알림이 오지 않아요.</strong><br>
 설정 → 알림 → 서브닷에서 알림이 켜져 있는지 확인해 주세요. 더보기의 「알림 미리 보기」로 바로 시험해 <span class="nb">볼 수 있습니다.</span></p>
 </div>
+<section class="more en" id="en" lang="en">
+<h1>Subdot: every subscription at a glance</h1>
+<p>Subdot puts the subscriptions and bills you pay every month on one screen. Each service is a bubble sized by its price, circling your monthly total. A calendar shows what is charged on which day, and reminders arrive before the money leaves. No account, no ads.</p>
+<p class="get">
+<a class="main" href="https://apps.apple.com/app/id6840336080">App Store</a>
+<a href="https://play.google.com/store/apps/details?id=com.heysep.subdot">Google Play</a>
+</p>
+<h2>What it does</h2>
+<ul>
+<li>Shows your monthly and yearly totals in bubbles</li>
+<li>Puts billing dates on a calendar and reminds you before each charge</li>
+<li>Counts only your share of a plan you split</li>
+<li>Finds repeating charges in a CSV statement or pasted transactions (Pro)</li>
+</ul>
+<p>Up to 6 active subscriptions are free. Subdot Pro is a one-time purchase that removes the limit.</p>
+<h2>Support</h2>
+<p>If something is wrong or a feature is missing, email us. We usually reply within a few days.</p>
+<p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a></p>
+<h2>Questions</h2>
+<p><strong>Where are my subscriptions stored?</strong><br>
+On your phone. We run no server and receive no copy. To move to a new phone, use “Copy backup” and “Paste backup” in More.</p>
+<p><strong>Do I need an account?</strong><br>
+No. There is no sign-up and no sign-in.</p>
+<p><strong>Does it import subscriptions from my bank or the app store?</strong><br>
+No. It can look for repeating charges in a statement file or in text you paste. The file is read only on your phone.</p>
+<p><strong>The dates in my statement can be read two ways</strong><br>
+In some files 03/04 can be March 4 or April 3. The app asks which one it is before it searches.</p>
+<p><strong>Why is a subscription left out of my total?</strong><br>
+It is in another currency and there is no exchange rate for it. European Central Bank rates do not cover every currency.</p>
+<p><strong>Reminders do not arrive</strong><br>
+Check that notifications for Subdot are on in your phone’s settings. You can test one with “Preview a reminder” in More.</p>
+<p><strong>I bought Pro but it is not on</strong><br>
+Tap “Restore purchase” while signed in to the store account you bought it with.</p>
+<p><strong>What is “Ways to save in Korea”?</strong><br>
+It lists Korean memberships and carrier plans, so it appears only when the app currency is Korean won.</p>
+</section>
 <nav class="links" aria-label="안내 문서">
 <a href="privacy.html">개인정보 처리방침</a>
+<a href="privacy.html#en" lang="en">Privacy Policy</a>
 </nav>
 </main>
 </body>

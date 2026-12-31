@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>서브닷 — 개인정보 처리방침</title>
+<title>서브닷 개인정보 처리방침 | Subdot Privacy Policy</title>
 <style>
 :root{--paper:#F2F2F7;--ink:#111111;--ink2:#55555A;--line:#DCDCE0;--stamp:#C41E1A}
 @media (prefers-color-scheme:dark){:root{--paper:#121212;--ink:#FFFFFF;--ink2:#A1A1A6;--line:#2C2C2C;--stamp:#EF3B33}}
@@ -14,12 +14,16 @@ ul{padding-left:20px}
 code{font-size:14px;word-break:break-all}
 footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
 a{color:var(--stamp)}
+.lang{margin:0 0 20px}
+.lang a{display:inline-flex;align-items:center;min-height:44px}
+section{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
 </style></head><body>
+<p class="lang"><a href="#en" lang="en">English</a></p>
 <h1>개인정보 처리방침</h1>
-<p class="sub">서브닷 · Subdot (com.heysep.subdot) · 운영 헤이셉(heysep studio) · 시행 2026년 11월 28일</p>
+<p class="sub">서브닷 · Subdot (com.heysep.subdot) · 운영 헤이셉(heysep studio) · 시행 2026년 11월 28일 · 마지막 고침 2027년 1월 1일</p>
 
 <p><strong>서브닷은 개인정보를 수집하지 않습니다.</strong> 회원 가입도, 로그인도, 저희가 운영하는 서버도 없습니다.
-입력한 구독 정보는 이 폰 안에만 있습니다.</p>
+입력한 구독 정보는 이 폰 안에 저장되고, 저희에게 오지 않습니다.</p>
 
 <h2>기기에만 남는 것</h2>
 <ul>
@@ -35,8 +39,9 @@ a{color:var(--stamp)}
 <p>앱 통화와 다른 통화로 적은 구독이 있을 때만, 합계를 앱 통화로 바꾸려고 공개 환율 서버에 환율을 묻습니다.</p>
 <ul>
   <li>받는 곳: Frankfurter(<code>api.frankfurter.dev</code>). 유럽중앙은행 고시 환율을 돌려주는 공개 서비스이며 저희 서버가 아닙니다.</li>
-  <li>보내는 것: 통화 코드 목록뿐입니다. 요청 주소는 모든 사용자에게 같습니다 —
-      <code>https://api.frankfurter.dev/v1/latest?base=EUR&amp;symbols=KRW,USD,JPY,GBP</code>.
+  <li>보내는 것: 기준 통화(유로)와 앱이 아는 통화 코드뿐입니다. 요청 주소는 같은 버전을 쓰는 모든 사용자에게 같습니다.
+      1.1.0부터 <code>https://api.frankfurter.dev/v1/latest?base=EUR</code>,
+      그 전 버전은 <code>https://api.frankfurter.dev/v1/latest?base=EUR&amp;symbols=KRW,USD,JPY,GBP</code>.
       구독 이름·금액·결제일·메모는 보내지 않습니다.</li>
   <li>인터넷 요청이라 기기의 IP 주소와 일반 통신 헤더가 그 서버에 닿습니다. HTTPS로 암호화됩니다.</li>
   <li>성공하면 12시간 동안 다시 묻지 않고, 받은 환율표는 기기에 두어 인터넷이 없을 때 씁니다. 다른 통화 구독이 없으면 요청하지 않습니다.</li>
@@ -49,6 +54,7 @@ a{color:var(--stamp)}
   <li>보내는 것: 없습니다. 모든 사용자가 같은 파일을 받기만 합니다. <strong>어떤 구독을 쓰는지는 보내지 않고</strong>, 혜택과 내 구독을 맞춰 보는 일은 이 폰 안에서 합니다.</li>
   <li>인터넷 요청이라 기기의 IP 주소와 일반 통신 헤더가 GitHub에 닿습니다. HTTPS로 암호화됩니다.</li>
   <li>파일에는 전자서명이 붙어 있고, 앱은 서명이 맞는 파일만 씁니다.</li>
+  <li>1.1.0부터는 앱 통화가 원화일 때만 받습니다. 다른 통화를 쓰면 「더 싸게 받는 법」이 나오지 않고 파일도 받지 않습니다.</li>
   <li>하루에 한 번까지만 받고, 카탈로그에 있는 서비스를 하나도 넣지 않았으면 받지 않습니다. 앱 안에 같은 파일의 사본이 있어 인터넷이 없어도 동작합니다.</li>
 </ul>
 
@@ -67,11 +73,80 @@ a{color:var(--stamp)}
 
 <h2>보관과 삭제</h2>
 <p>정보는 지우기 전까지 기기에 남습니다. 앱의 「더보기 → 모든 데이터 지우기」나 앱 삭제로 모두 사라집니다.
-기기 밖에 사본이 없으므로 저희에게 요청·열람·삭제할 정보도 없습니다.
+저희에게는 사본이 없으므로 저희에게 요청·열람·삭제할 정보도 없습니다.
+폰의 백업(아이폰의 iCloud 백업, 안드로이드의 Google 백업)을 켜 두었다면 그 백업에 앱 정보가 함께 들어갈 수 있습니다.
+그 백업은 본인 계정에 있고 저희는 볼 수 없으며, 폰 설정에서 끄거나 지울 수 있습니다.
 「백업 복사」는 구독 정보를 클립보드에 글자로 복사할 뿐이며, 붙여 넣은 곳의 보관은 그 서비스의 정책을 따릅니다.</p>
 
 <h2>변경</h2>
 <p>이 방침이 바뀌면 이 페이지와 앱 업데이트 설명에 알립니다.</p>
 
 <footer>문의: <a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a> · 운영자: 헤이셉(구글 플레이 개발자 이름 heysep studio)</footer>
+
+<section id="en" lang="en">
+<h1>Privacy Policy</h1>
+<p class="sub">Subdot (com.heysep.subdot), operated by heysep studio. Effective November 28, 2026. Last updated January 1, 2027.</p>
+
+<p><strong>Subdot does not collect personal information.</strong> There is no sign-up, no sign-in and no server run by us.
+The subscriptions you enter are stored on your phone and are never sent to us.</p>
+
+<h2>What stays on your device</h2>
+<ul>
+  <li><strong>Subscriptions.</strong> Name, price, billing cycle, first payment date, category, group, number of people sharing, and notes.</li>
+  <li><strong>Settings.</strong> Reminder settings, display name (optional), currency, theme, and the answers you picked during setup (optional).</li>
+  <li><strong>Find from statement.</strong> The bank or card file you choose, or the text you paste, is read on the device to look for repeating charges.
+      The contents are not saved and are not sent anywhere. Only the subscriptions you pick are saved.</li>
+  <li><strong>Home screen widgets (Android).</strong> A copy of the names, dates and amounts of a few upcoming payments is kept on the device for the widget to read.</li>
+</ul>
+<p>This information is used only for your monthly and yearly totals, the billing calendar and reminders. Reminders are scheduled on the device.</p>
+
+<h2>Requests that leave the device: exchange rates</h2>
+<p>Only when you have a subscription in a currency other than the app currency, the app asks a public server for exchange rates to convert your total.</p>
+<ul>
+  <li>Sent to: Frankfurter (<code>api.frankfurter.dev</code>), a public service that returns European Central Bank rates. It is not our server.</li>
+  <li>What is sent: the base currency (euro) and the currency codes the app knows. The address is the same for everyone on the same version.
+      From 1.1.0: <code>https://api.frankfurter.dev/v1/latest?base=EUR</code>.
+      Earlier versions: <code>https://api.frankfurter.dev/v1/latest?base=EUR&amp;symbols=KRW,USD,JPY,GBP</code>.
+      Subscription names, amounts, dates and notes are not sent.</li>
+  <li>As with any internet request, that server receives your IP address and standard request headers. The connection is encrypted with HTTPS.</li>
+  <li>After a successful request the app does not ask again for 12 hours. The rates are kept on the device for use offline. If you have no subscription in another currency, no request is made.</li>
+</ul>
+
+<h2>Requests that leave the device: Korean offers</h2>
+<p>“Ways to save in Korea” shows cheaper ways to get a subscription through Korean memberships, mobile carriers and bundles. For this the app downloads one public file.</p>
+<ul>
+  <li>From 1.1.0, the file is downloaded only when the app currency is Korean won. With any other currency the section is not shown and the file is not downloaded.</li>
+  <li>Downloaded from: <code>https://heysep.github.io/subdot/perks.json</code>, a static file on GitHub Pages.</li>
+  <li>What is sent: nothing about you. Everyone downloads the same file. <strong>The subscriptions you use are not sent</strong>; matching happens on your phone.</li>
+  <li>As with any internet request, GitHub receives your IP address and standard request headers. The connection is encrypted with HTTPS.</li>
+  <li>The file is signed, and the app uses it only if the signature is valid.</li>
+  <li>It is downloaded at most once a day, and not at all if you have not added a service from the built-in list. The app includes a copy, so it also works offline.</li>
+</ul>
+
+<h2>Ads and analytics</h2>
+<p>None. There is no advertising SDK, no analytics SDK and no crash reporter.</p>
+
+<h2>Purchases</h2>
+<p>Subdot Pro is a one-time purchase handled only by the App Store (iPhone) or Google Play (Android).
+We cannot see your payment details. The app only remembers on the device whether the store says Pro was purchased.</p>
+
+<h2>Permissions</h2>
+<ul>
+  <li><strong>Notifications</strong> are used only for reminders before a payment. Everything else works if you decline. Turn on “Hide amounts” to hide amounts in reminders too.</li>
+  <li><strong>Internet</strong> is used only for exchange rates, the list of Korean offers and store purchases.</li>
+</ul>
+
+<h2>Keeping and deleting data</h2>
+<p>Your information stays on the device until you delete it. “More &gt; Delete all data” or deleting the app removes it.
+We hold no copy, so there is nothing for us to show or delete.
+If device backup is turned on (iCloud Backup on iPhone, Google backup on Android), app data may be included in that backup.
+The backup is in your own account, we cannot see it, and you can turn it off or delete it in your phone’s settings.
+“Copy backup” only copies your subscriptions to the clipboard as text. Wherever you paste it, that service’s policy applies.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will say so on this page and in the app’s update notes.</p>
+
+<h2>Contact</h2>
+<p><a href="mailto:limyosep0274@gmail.com">limyosep0274@gmail.com</a> (heysep studio)</p>
+</section>
 </body></html>
